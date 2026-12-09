@@ -44,10 +44,12 @@ Create and activate a Python virtual environment, then install the required depe
 
 `python -m pytest -v`
 
-## Development Status
+## Group 1 Development Status
 
-Phase 1: Development environment setup.
+The Group 1 controller validates shared request contracts, checks task-specific prerequisites, selects modules from a task registry, and preserves execution status and traces. It lazily loads module `run()` functions so modules can be integrated independently.
 
-Phase 2: Project foundation and modular architecture.
+The `schedule_class` workflow coordinates Groups 4, 3, and 10. Until those groups provide their implementations, `config.json` enables visibly labelled mocks; mock responses do not claim to contain algorithm results. Set `use_mock_modules` to `false` to report unavailable modules instead of using mocks.
 
-The project is currently under development. Actual AI algorithms and integrated workflows will be implemented in subsequent phases.
+Run the Group 1 tests with:
+
+`python -m pytest -v tests/test_group01.py tests/test_contracts.py`

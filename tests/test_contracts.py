@@ -374,7 +374,7 @@ def test_controller_accepts_valid_contract(
 
     assert response["result"][
         "task_executed"
-    ] is False
+    ] is True
 
     assert validate_response(
         response,
