@@ -1,0 +1,4 @@
+algorithm,experimental_runs,best_cost,worst_cost,mean_final_cost,cost_standard_deviation,mean_improvement_pct,mean_runtime_ms,mean_room_utilization_pct,mean_iterations,valid_runs,validation_success_pct
+Hill Climbing,5,0.090933,0.090933,0.090933,0.0,43.54,587.868,89.31,11,5,100
+Original SA,5,0.126022,0.136528,0.131685,0.004213,18.24,42775.001,86.56,1000,5,100
+Tuned SA,5,0.074623,0.096141,0.087397,0.008774,45.74,46812.914,89.42,1000,5,100

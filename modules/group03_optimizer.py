@@ -1,439 +1,1612 @@
 """
-Group 3: Academic Resource Allocation Optimizer
-Implements Hill Climbing and Simulated Annealing to optimize room allocations
-while preserving all hard scheduling constraints.
+Group 3 - Resource Allocation Optimizer
+University Intelligent Academic Planning
+and Decision Support System (UIAP-DSS).
+
+Algorithms:
+    1. Hill Climbing
+    2. Simulated Annealing
+
+Algorithm concepts based on AIMA Python.
 """
 
-from __future__ import annotations
-
-import copy
-import json
 import math
 import random
 import time
-from pathlib import Path
-from typing import Any
+
+from copy import deepcopy
+
+from shared.loader import load_environment
+from shared.validation import validate_environment
+from shared.contract_validation import validate_request
+
+from shared.contracts import (
+    success_response,
+    no_solution_response,
+    invalid_input_response,
+    error_response
+)
 
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+# ==========================================
+# Module constants
+# ==========================================
 
+MODULE_NAME = "group03_optimizer"
+TASK_NAME = "optimize_allocation"
 
-def _load_json_if_exists(filename: str) -> list[dict[str, Any]]:
-    path = DATA_DIR / filename
-    if path.exists():
-        with path.open("r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
+DEFAULT_SEED = 42
+# ==========================================
+# Input validation
+# ==========================================
 
-
-def _build_lookup_maps(
-    rooms_list: list[dict[str, Any]],
-    courses_list: list[dict[str, Any]],
-) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    rooms = {r["room_id"]: r for r in rooms_list if "room_id" in r}
-    courses = {c["course_id"]: c for c in courses_list if "course_id" in c}
-    return rooms, courses
-
-
-def is_feasible(
-    assignments: list[dict[str, Any]],
-    rooms: dict[str, dict[str, Any]],
-    courses: dict[str, dict[str, Any]],
-) -> tuple[bool, str]:
+def validate_optimizer_input(input_data: dict) -> list[str]:
     """
-    Validates all hard constraints:
-    1. Room and course exist.
-    2. Room status is not explicitly 'unavailable'.
-    3. Room capacity >= course enrollment.
-    4. Room contains all required_equipment for the course.
-    5. No room double-booking in the same slot_id.
-    6. No lecturer double-booking in the same slot_id.
+    Validate the standard request and Group 3 payload.
+
+    An empty list indicates valid input structure.
     """
-    if not assignments:
-        return False, "No assignments provided."
 
-    used_room_slots: set[tuple[str, str]] = set()
-    used_lecturer_slots: set[tuple[str, str]] = set()
+    errors = validate_request(input_data)
 
-    for idx, item in enumerate(assignments):
-        course_id = item.get("course_id")
-        room_id = item.get("room_id")
-        slot_id = item.get("slot_id")
+    if errors:
+        return errors
 
-        if not course_id or not room_id or not slot_id:
-            return False, f"Assignment at index {idx} is missing course_id, room_id, or slot_id."
+    # Validate task name.
 
-        if room_id not in rooms:
-            return False, f"Unknown room_id '{room_id}'."
+    if input_data["task"] != TASK_NAME:
+        errors.append(
+            f"Unsupported task: {input_data['task']}"
+        )
 
-        room = rooms[room_id]
-        if str(room.get("status", "available")).lower() == "unavailable":
-            return False, f"Room '{room_id}' is unavailable."
+    payload = input_data["payload"]
 
-        course = courses.get(course_id, {})
-        enrollment = int(item.get("enrollment", course.get("enrollment", 0)))
-        capacity = int(room.get("capacity", 0))
+    # Check required payload fields.
 
-        if capacity < enrollment:
-            return (
-                False,
-                f"Room '{room_id}' capacity ({capacity}) < course '{course_id}' enrollment ({enrollment}).",
+    required_fields = (
+        "assignments",
+        "preferences",
+        "seed"
+    )
+
+    for field in required_fields:
+        if field not in payload:
+            errors.append(
+                f"Missing required payload field: {field}"
             )
 
-        req_eq = set(item.get("required_equipment", course.get("required_equipment", [])))
-        avail_eq = set(room.get("equipment", []))
-        if not req_eq.issubset(avail_eq):
-            missing = sorted(req_eq - avail_eq)
-            return False, f"Room '{room_id}' missing required equipment {missing} for '{course_id}'."
+    if errors:
+        return errors
 
-        room_slot = (room_id, slot_id)
-        if room_slot in used_room_slots:
-            return False, f"Room conflict: '{room_id}' double-booked in slot '{slot_id}'."
-        used_room_slots.add(room_slot)
+    # Validate assignments.
 
-        lecturer_id = item.get("lecturer_id", course.get("lecturer_id"))
-        if lecturer_id:
-            lec_slot = (lecturer_id, slot_id)
-            if lec_slot in used_lecturer_slots:
-                return False, f"Lecturer conflict: '{lecturer_id}' double-booked in slot '{slot_id}'."
-            used_lecturer_slots.add(lec_slot)
+    assignments = payload["assignments"]
 
-    return True, "All hard constraints satisfied."
+    if not isinstance(assignments, list):
+        errors.append(
+            "assignments must be a list."
+        )
+
+    elif not assignments:
+        errors.append(
+            "assignments must not be empty."
+        )
+
+    else:
+        for index, assignment in enumerate(assignments):
+
+            if not isinstance(assignment, dict):
+                errors.append(
+                    f"Assignment {index} must be a dictionary."
+                )
+                continue
+
+            for field in ("course_id", "room_id", "slot_id"):
+
+                value = assignment.get(field)
+
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(
+                        f"Assignment {index}: invalid {field}."
+                    )
+
+    # Validate preferences.
+
+    if not isinstance(payload["preferences"], dict):
+        errors.append(
+            "preferences must be a dictionary."
+        )
+
+    # Validate random seed.
+
+    if type(payload["seed"]) is not int:
+        errors.append(
+            "seed must be an integer."
+        )
+
+    return errors
+# ==========================================
+# Hard constraint validation
+# ==========================================
+
+def validate_assignments(
+    assignments: list,
+    environment: dict,
+    original_assignments: list | None = None
+) -> list[str]:
+    """
+    Validate timetable assignments against hard constraints.
+
+    An empty list indicates a feasible allocation
+    under the implemented constraints.
+    """
+
+    errors = []
+
+    # Build lookup dictionaries.
+
+    rooms = {
+        room["room_id"]: room
+        for room in environment["rooms"]
+    }
+
+    courses = {
+        course["course_id"]: course
+        for course in environment["courses"]
+    }
+
+    lecturers = {
+        lecturer["lecturer_id"]: lecturer
+        for lecturer in environment["lecturers"]
+    }
+
+    slots = {
+        slot["slot_id"]
+        for slot in environment["timeslots"]
+    }
+
+    occupied_rooms = set()
+    occupied_lecturers = set()
+
+    for index, assignment in enumerate(assignments):
+
+        course_id = assignment.get("course_id")
+        room_id = assignment.get("room_id")
+        slot_id = assignment.get("slot_id")
+
+        # Validate entity references.
+
+        if course_id not in courses:
+            errors.append(f"Unknown course: {course_id}")
+            continue
+
+        if room_id not in rooms:
+            errors.append(f"Unknown room: {room_id}")
+            continue
+
+        if slot_id not in slots:
+            errors.append(f"Unknown timeslot: {slot_id}")
+            continue
+
+        course = courses[course_id]
+        room = rooms[room_id]
+
+        lecturer_id = course["lecturer_id"]
+        lecturer = lecturers[lecturer_id]
+
+        # RULE001: Room capacity.
+
+        if room["capacity"] < course["enrollment"]:
+            errors.append(
+                f"RULE001: Insufficient capacity "
+                f"for {course_id} in {room_id}."
+            )
+
+        # RULE002: Equipment requirements.
+
+        required = set(course["required_equipment"])
+        available = set(room["equipment"])
+
+        if not required.issubset(available):
+            errors.append(
+                f"RULE002: Missing equipment "
+                f"for {course_id} in {room_id}."
+            )
+
+        # RULE003: Room conflicts.
+
+        room_key = (room_id, slot_id)
+
+        if room_key in occupied_rooms:
+            errors.append(
+                f"RULE003: Room conflict "
+                f"in {room_id} at {slot_id}."
+            )
+
+        occupied_rooms.add(room_key)
+
+        # RULE004: Lecturer conflicts.
+
+        lecturer_key = (lecturer_id, slot_id)
+
+        if lecturer_key in occupied_lecturers:
+            errors.append(
+                f"RULE004: Lecturer conflict "
+                f"for {lecturer_id} at {slot_id}."
+            )
+
+        occupied_lecturers.add(lecturer_key)
+
+        # RULE005: Room availability.
+
+        if room["status"] != "available":
+            errors.append(
+                f"RULE005: Room {room_id} is unavailable."
+            )
+
+        # RULE006: Lecturer availability.
+
+        if slot_id not in lecturer["available_slots"]:
+            errors.append(
+                f"RULE006: Lecturer {lecturer_id} "
+                f"is unavailable at {slot_id}."
+            )
+
+        # RULE007: Accessibility.
+
+        if (
+            assignment.get("requires_accessibility", False)
+            and not room["accessible"]
+        ):
+            errors.append(
+                f"RULE007: Room {room_id} is not accessible."
+            )
+
+    # RULE008: Fixed assignments and preservation
+    # of original assignment identities.
+
+    if original_assignments is not None:
+
+        if len(assignments) != len(original_assignments):
+            errors.append(
+                "Assignment count has changed."
+            )
+
+        else:
+            for index, original in enumerate(
+                original_assignments
+            ):
+
+                current = assignments[index]
+
+                # Preserve all fields except room and slot.
+
+                original_identity = {
+                    key: value
+                    for key, value in original.items()
+                    if key not in ("room_id", "slot_id")
+                }
+
+                current_identity = {
+                    key: value
+                    for key, value in current.items()
+                    if key not in ("room_id", "slot_id")
+                }
+
+                if original_identity != current_identity:
+                    errors.append(
+                        f"Assignment {index}: identity changed."
+                    )
+
+                if original.get("fixed", False):
+                    if current != original:
+                        errors.append(
+                            f"RULE008: Fixed assignment "
+                            f"{index} was modified."
+                        )
+
+    return errors
+# ==========================================
+# Objective function weights
+# ==========================================
+
+CAPACITY_WEIGHT = 0.5
+PREFERENCE_WEIGHT = 0.3
+MOVEMENT_WEIGHT = 0.2
 
 
-def compute_objective(
-    assignments: list[dict[str, Any]],
-    rooms: dict[str, dict[str, Any]],
-    courses: dict[str, dict[str, Any]],
-    preferences: dict[str, Any] | None = None,
-    weights: tuple[float, float, float] = (0.5, 0.3, 0.2),
+# ==========================================
+# Room capacity cost
+# ==========================================
+
+def calculate_capacity_cost(
+    assignments: list,
+    environment: dict
 ) -> float:
     """
-    Computes normalized soft cost in [0, 1] (lower is better):
-      C = w_cap * C_capacity + w_pref * C_preference + w_mov * C_movement
+    Calculate the normalized unused room capacity.
+
+    Lower cost indicates better room utilization.
+    Assumes assignments are feasible.
     """
-    preferences = preferences or {}
-    preferred_rooms: dict[str, str] = preferences.get("preferred_rooms", {})
-    preferred_buildings: dict[str, str] = preferences.get("preferred_buildings", {})
-    preferred_slots: dict[str, str] = preferences.get("preferred_slots", {})
 
-    w_cap, w_pref, w_mov = weights
-    n = len(assignments)
-    if n == 0:
-        return 1.0
+    if not assignments:
+        return 0.0
 
-    cap_costs: list[float] = []
-    pref_costs: list[float] = []
+    rooms = {
+        room["room_id"]: room
+        for room in environment["rooms"]
+    }
 
-    # Group sessions by lecturer to measure building transitions
-    lecturer_sessions: dict[str, list[tuple[str, str]]] = {}
+    courses = {
+        course["course_id"]: course
+        for course in environment["courses"]
+    }
 
-    for item in assignments:
-        course_id = item["course_id"]
-        room_id = item["room_id"]
-        slot_id = item["slot_id"]
+    total_cost = 0.0
 
-        room = rooms[room_id]
-        course = courses.get(course_id, {})
+    for assignment in assignments:
 
-        enrollment = int(item.get("enrollment", course.get("enrollment", 0)))
-        capacity = max(int(room.get("capacity", 1)), 1)
+        room = rooms[assignment["room_id"]]
+        course = courses[assignment["course_id"]]
 
-        # 1. Normalized wasted capacity ratio: (capacity - enrollment) / capacity in [0, 1]
-        wasted_ratio = max(0.0, (capacity - enrollment) / capacity)
-        cap_costs.append(wasted_ratio)
+        capacity = room["capacity"]
+        enrollment = course["enrollment"]
 
-        # 2. Normalized preference penalty in [0, 1]
-        penalty = 0.0
-        checks = 0
-        if course_id in preferred_rooms:
-            checks += 1
-            if preferred_rooms[course_id] != room_id:
-                penalty += 1.0
-        if course_id in preferred_buildings:
-            checks += 1
-            if preferred_buildings[course_id] != room.get("building"):
-                penalty += 1.0
+        unused_capacity = capacity - enrollment
+
+        cost = unused_capacity / capacity
+
+        total_cost += cost
+
+    return total_cost / len(assignments)
+# ==========================================
+# Preference cost
+# ==========================================
+
+def calculate_preference_cost(
+    assignments: list,
+    environment: dict,
+    preferences: dict
+) -> float:
+    """
+    Calculate normalized preference violations.
+
+    Lower cost indicates better preference satisfaction.
+    Assumes assignments are feasible.
+    """
+
+    rooms = {
+        room["room_id"]: room
+        for room in environment["rooms"]
+    }
+
+    preferred_slots = preferences.get(
+        "preferred_slots", {}
+    )
+
+    preferred_buildings = preferences.get(
+        "preferred_buildings", {}
+    )
+
+    total_preferences = 0
+    violations = 0
+
+    for assignment in assignments:
+
+        course_id = assignment["course_id"]
+        room_id = assignment["room_id"]
+        slot_id = assignment["slot_id"]
+
+        building = rooms[room_id]["building"]
+
+        # Check preferred timeslot.
+
         if course_id in preferred_slots:
-            checks += 1
-            if preferred_slots[course_id] != slot_id:
-                penalty += 1.0
 
-        pref_costs.append((penalty / checks) if checks > 0 else 0.0)
+            total_preferences += 1
 
-        lecturer_id = item.get("lecturer_id", course.get("lecturer_id"))
-        if lecturer_id:
-            lecturer_sessions.setdefault(lecturer_id, []).append((slot_id, str(room.get("building", ""))))
+            if slot_id not in preferred_slots[course_id]:
+                violations += 1
 
-    # 3. Normalized lecturer building-movement cost in [0, 1]
-    transitions = 0
-    building_changes = 0
-    for sessions in lecturer_sessions.values():
-        if len(sessions) > 1:
-            ordered = sorted(sessions, key=lambda x: x[0])
-            for i in range(1, len(ordered)):
-                transitions += 1
-                if ordered[i][1] != ordered[i - 1][1]:
-                    building_changes += 1
+        # Check preferred building.
 
-    c_capacity = sum(cap_costs) / n
-    c_preference = sum(pref_costs) / n
-    c_movement = (building_changes / transitions) if transitions > 0 else 0.0
+        if course_id in preferred_buildings:
 
-    total_cost = w_cap * c_capacity + w_pref * c_preference + w_mov * c_movement
-    return round(total_cost, 6)
+            total_preferences += 1
+
+            if building not in preferred_buildings[course_id]:
+                violations += 1
+
+    if total_preferences == 0:
+        return 0.0
+
+    return violations / total_preferences
+# ==========================================
+# Campus shortest path distance
+# ==========================================
+
+from heapq import heappush, heappop
 
 
-def generate_neighbors(
-    assignments: list[dict[str, Any]],
-    rooms: dict[str, dict[str, Any]],
-    courses: dict[str, dict[str, Any]],
-) -> list[list[dict[str, Any]]]:
+def shortest_path_distance(
+    source: str,
+    target: str,
+    environment: dict
+) -> float:
     """
-    Generates all valid neighboring timetables via:
-    1. Reassigning a movable session to another feasible room in the same slot.
-    2. Swapping rooms between two movable sessions scheduled in the same slot.
+    Calculate the shortest campus travel distance
+    using Dijkstra's algorithm.
     """
-    neighbors: list[list[dict[str, Any]]] = []
-    room_ids = list(rooms.keys())
 
-    # Move 1: Single-session room reassignment
-    for i, item in enumerate(assignments):
-        if item.get("fixed", False):
+    graph = environment["campus_graph"]
+
+    adjacency = {
+        node["node_id"]: []
+        for node in graph["nodes"]
+    }
+
+    if source not in adjacency or target not in adjacency:
+        raise ValueError("Unknown campus node.")
+
+    if source == target:
+        return 0.0
+
+    # Build an undirected weighted graph.
+
+    for edge in graph["edges"]:
+
+        a = edge["source"]
+        b = edge["target"]
+        cost = edge["cost"]
+
+        adjacency[a].append((b, cost))
+        adjacency[b].append((a, cost))
+
+    # Initialize Dijkstra's algorithm.
+
+    distances = {
+        node: math.inf
+        for node in adjacency
+    }
+
+    distances[source] = 0.0
+
+    queue = [(0.0, source)]
+
+    while queue:
+
+        distance, current = heappop(queue)
+
+        if distance > distances[current]:
             continue
-        current_room = item["room_id"]
-        for candidate_room in room_ids:
-            if candidate_room == current_room:
+
+        if current == target:
+            return distance
+
+        for neighbor, weight in adjacency[current]:
+
+            new_distance = distance + weight
+
+            if new_distance < distances[neighbor]:
+
+                distances[neighbor] = new_distance
+
+                heappush(
+                    queue,
+                    (new_distance, neighbor)
+                )
+
+    return math.inf
+# ==========================================
+# Normalized movement cost
+# ==========================================
+
+def calculate_movement_cost(
+    assignments: list,
+    environment: dict
+) -> float:
+    """
+    Calculate normalized lecturer movement cost
+    between consecutive classes on the same day.
+
+    Assumes assignments are feasible.
+    """
+
+    rooms = {
+        room["room_id"]: room
+        for room in environment["rooms"]
+    }
+
+    courses = {
+        course["course_id"]: course
+        for course in environment["courses"]
+    }
+
+    slots = {
+        slot["slot_id"]: slot
+        for slot in environment["timeslots"]
+    }
+
+    # Collect classroom buildings.
+
+    buildings = sorted({
+        room["building"]
+        for room in environment["rooms"]
+    })
+
+    # Calculate shortest distances between buildings.
+
+    distances = {}
+
+    for source in buildings:
+        for target in buildings:
+
+            distance = shortest_path_distance(
+                source,
+                target,
+                environment
+            )
+
+            if not math.isfinite(distance):
+                raise ValueError(
+                    f"No campus path: {source} -> {target}"
+                )
+
+            distances[(source, target)] = distance
+
+    max_distance = max(
+        distances.values(),
+        default=0.0
+    )
+
+    if max_distance == 0:
+        return 0.0
+
+    # Group assignments by lecturer and day.
+
+    lecturer_schedules = {}
+
+    for assignment in assignments:
+
+        course = courses[assignment["course_id"]]
+        room = rooms[assignment["room_id"]]
+        slot = slots[assignment["slot_id"]]
+
+        key = (
+            course["lecturer_id"],
+            slot["day"]
+        )
+
+        lecturer_schedules.setdefault(
+            key, []
+        ).append({
+            "start": slot["start"],
+            "building": room["building"]
+        })
+
+    total_distance = 0.0
+    transitions = 0
+
+    # Calculate travel between consecutive classes.
+
+    for schedule in lecturer_schedules.values():
+
+        schedule.sort(
+            key=lambda item: item["start"]
+        )
+
+        for index in range(len(schedule) - 1):
+
+            source = schedule[index]["building"]
+
+            target = schedule[index + 1]["building"]
+
+            total_distance += distances[
+                (source, target)
+            ]
+
+            transitions += 1
+
+    if transitions == 0:
+        return 0.0
+
+    return total_distance / (
+        transitions * max_distance
+    )
+# ==========================================
+# Combined objective function
+# ==========================================
+
+def calculate_objective_cost(
+    assignments: list,
+    environment: dict,
+    preferences: dict
+) -> float:
+    """
+    Calculate the weighted objective cost.
+
+    Components:
+        Capacity cost:   50%
+        Preference cost: 30%
+        Movement cost:   20%
+
+    Lower cost indicates a better allocation.
+    """
+
+    # Reject infeasible assignments.
+
+    errors = validate_assignments(
+        assignments,
+        environment
+    )
+
+    if errors:
+        return math.inf
+
+    # Calculate individual cost components.
+
+    capacity_cost = calculate_capacity_cost(
+        assignments,
+        environment
+    )
+
+    preference_cost = calculate_preference_cost(
+        assignments,
+        environment,
+        preferences
+    )
+
+    movement_cost = calculate_movement_cost(
+        assignments,
+        environment
+    )
+
+    # Calculate weighted objective cost.
+
+    total_cost = (
+        CAPACITY_WEIGHT * capacity_cost
+        + PREFERENCE_WEIGHT * preference_cost
+        + MOVEMENT_WEIGHT * movement_cost
+    )
+
+    return total_cost
+# ==========================================
+# Neighbor generation - Room reassignment
+# ==========================================
+
+def generate_reassignment_neighbors(
+    assignments: list,
+    environment: dict
+) -> list:
+    """
+    Generate feasible neighbors by assigning
+    a course to a different room.
+
+    Preserves:
+        - Course identities
+        - Original timeslots
+        - Fixed assignments
+        - All hard constraints
+        - Original timetable
+    """
+
+    neighbors = []
+
+    available_rooms = [
+        room["room_id"]
+        for room in environment["rooms"]
+        if room["status"] == "available"
+    ]
+
+    for index, assignment in enumerate(assignments):
+
+        # Do not modify fixed assignments.
+
+        if assignment.get("fixed", False):
+            continue
+
+        current_room = assignment["room_id"]
+
+        for new_room in available_rooms:
+
+            # Skip the current room.
+
+            if new_room == current_room:
                 continue
-            candidate = copy.deepcopy(assignments)
-            candidate[i]["room_id"] = candidate_room
-            valid, _ = is_feasible(candidate, rooms, courses)
-            if valid:
+
+            # Create an independent timetable copy.
+
+            candidate = deepcopy(assignments)
+
+            # Reassign the selected room.
+
+            candidate[index]["room_id"] = new_room
+
+            # Validate all hard constraints.
+
+            errors = validate_assignments(
+                candidate,
+                environment,
+                assignments
+            )
+
+            # Accept only feasible neighbors.
+
+            if not errors:
                 neighbors.append(candidate)
 
-    # Move 2: Pairwise room swap within the same timeslot
-    n = len(assignments)
-    for i in range(n):
+    return neighbors
+# ==========================================
+# Neighbor generation - Room swapping
+# ==========================================
+
+def generate_swap_neighbors(
+    assignments: list,
+    environment: dict
+) -> list:
+    """
+    Generate feasible neighbors by swapping
+    rooms between two assignments.
+
+    Preserves:
+        - Course identities
+        - Original timeslots
+        - Fixed assignments
+        - All hard constraints
+        - Original timetable
+    """
+
+    neighbors = []
+
+    for i in range(len(assignments)):
+
+        # Skip fixed assignments.
+
         if assignments[i].get("fixed", False):
             continue
-        for j in range(i + 1, n):
+
+        for j in range(i + 1, len(assignments)):
+
+            # Skip fixed assignments.
+
             if assignments[j].get("fixed", False):
                 continue
-            if assignments[i]["slot_id"] == assignments[j]["slot_id"]:
-                if assignments[i]["room_id"] == assignments[j]["room_id"]:
-                    continue
-                candidate = copy.deepcopy(assignments)
-                candidate[i]["room_id"], candidate[j]["room_id"] = (
-                    candidate[j]["room_id"],
-                    candidate[i]["room_id"],
-                )
-                valid, _ = is_feasible(candidate, rooms, courses)
-                if valid:
-                    neighbors.append(candidate)
+
+            # Get the current rooms.
+
+            room_i = assignments[i]["room_id"]
+            room_j = assignments[j]["room_id"]
+
+            # Skip assignments using the same room.
+
+            if room_i == room_j:
+                continue
+
+            # Create an independent timetable copy.
+
+            candidate = deepcopy(assignments)
+
+            # Swap the rooms.
+
+            candidate[i]["room_id"] = room_j
+            candidate[j]["room_id"] = room_i
+
+            # Validate all hard constraints.
+
+            errors = validate_assignments(
+                candidate,
+                environment,
+                assignments
+            )
+
+            # Accept only feasible neighbors.
+
+            if not errors:
+                neighbors.append(candidate)
 
     return neighbors
+# ==========================================
+# Combined neighbor generation
+# ==========================================
 
+def generate_neighbors(
+    assignments: list,
+    environment: dict
+) -> list:
+    """
+    Generate all unique feasible neighbors
+    using room reassignment and room swapping.
+
+    Preserves all implemented hard constraints.
+    """
+
+    # Generate room reassignment neighbors.
+
+    reassignment_neighbors = (
+        generate_reassignment_neighbors(
+            assignments,
+            environment
+        )
+    )
+
+    # Generate room swap neighbors.
+
+    swap_neighbors = generate_swap_neighbors(
+        assignments,
+        environment
+    )
+
+    # Combine both types of neighbors.
+
+    all_neighbors = (
+        reassignment_neighbors + swap_neighbors
+    )
+
+    # Remove duplicate neighbors.
+
+    unique_neighbors = []
+    seen = set()
+
+    for neighbor in all_neighbors:
+
+        signature = tuple(
+            (
+                assignment["course_id"],
+                assignment["room_id"],
+                assignment["slot_id"]
+            )
+            for assignment in neighbor
+        )
+
+        if signature not in seen:
+
+            seen.add(signature)
+            unique_neighbors.append(neighbor)
+
+    return unique_neighbors
+# ==========================================
+# Hill Climbing Algorithm
+# ==========================================
 
 def hill_climbing(
-    initial_assignments: list[dict[str, Any]],
-    rooms: dict[str, dict[str, Any]],
-    courses: dict[str, dict[str, Any]],
-    preferences: dict[str, Any] | None = None,
-    max_iterations: int = 200,
-) -> tuple[list[dict[str, Any]], float, int]:
-    """Steepest-descent Hill Climbing (minimizing soft cost)."""
-    current = copy.deepcopy(initial_assignments)
-    current_cost = compute_objective(current, rooms, courses, preferences)
-    iterations = 0
-
-    for step in range(1, max_iterations + 1):
-        iterations = step
-        neighbors = generate_neighbors(current, rooms, courses)
-        if not neighbors:
-            break
-
-        best_neighbor = None
-        best_cost = current_cost
-
-        for nb in neighbors:
-            cost = compute_objective(nb, rooms, courses, preferences)
-            if cost < best_cost:
-                best_cost = cost
-                best_neighbor = nb
-
-        if best_neighbor is None:
-            break
-
-        current = best_neighbor
-        current_cost = best_cost
-
-    return current, current_cost, iterations
-
-
-def simulated_annealing(
-    initial_assignments: list[dict[str, Any]],
-    rooms: dict[str, dict[str, Any]],
-    courses: dict[str, dict[str, Any]],
-    preferences: dict[str, Any] | None = None,
-    seed: int = 42,
-    initial_temp: float = 1.0,
-    cooling_rate: float = 0.95,
-    min_temp: float = 1e-4,
-    max_iterations: int = 500,
-) -> tuple[list[dict[str, Any]], float, int]:
-    """Simulated Annealing with geometric cooling and reproducible seed."""
-    rng = random.Random(seed)
-    current = copy.deepcopy(initial_assignments)
-    current_cost = compute_objective(current, rooms, courses, preferences)
-
-    best = copy.deepcopy(current)
-    best_cost = current_cost
-
-    temp = initial_temp
-    iterations = 0
-
-    for step in range(1, max_iterations + 1):
-        if temp < min_temp:
-            break
-        iterations = step
-
-        neighbors = generate_neighbors(current, rooms, courses)
-        if not neighbors:
-            break
-
-        candidate = rng.choice(neighbors)
-        candidate_cost = compute_objective(candidate, rooms, courses, preferences)
-        delta = candidate_cost - current_cost
-
-        if delta <= 0 or rng.random() < math.exp(-delta / temp):
-            current = candidate
-            current_cost = candidate_cost
-            if current_cost < best_cost:
-                best = copy.deepcopy(current)
-                best_cost = current_cost
-
-        temp *= cooling_rate
-
-    return best, best_cost, iterations
-
-
-def run(input_data: dict[str, Any]) -> dict[str, Any]:
+    assignments: list,
+    environment: dict,
+    preferences: dict,
+    seed: int = DEFAULT_SEED,
+    max_iterations: int = 1000
+) -> dict:
     """
-    Standard UIAP-DSS module entry point for Group 3.
-    Expected payload keys:
-      - assignments (required): list of feasible assignment dicts
-      - preferences (optional): dict of preferred_rooms / preferred_buildings / preferred_slots
-      - seed (optional, default=42): int random seed
-      - algorithm (optional, default='simulated_annealing'): 'hill_climbing' | 'simulated_annealing' | 'both'
-      - rooms (optional): list of room dicts (falls back to data/rooms.json)
-      - courses (optional): list of course dicts (falls back to data/courses.json)
+    Optimize a feasible timetable using
+    steepest-descent Hill Climbing.
+
+    Based on AIMA Python local search concepts,
+    adapted for objective cost minimization.
     """
+
     start_time = time.perf_counter()
-    request_id = input_data.get("request_id", "REQ_UNKNOWN")
 
-    if not isinstance(input_data, dict) or "payload" not in input_data:
-        return {
-            "request_id": request_id,
-            "module": "group03_optimizer",
-            "status": "invalid_input",
-            "result": {},
-            "explanation": "Request must be a dictionary containing a 'payload' object.",
-            "metrics": {"runtime_ms": round((time.perf_counter() - start_time) * 1000, 3)},
-            "error": "Missing 'payload' field.",
-        }
+    # Initialize reproducible random generator.
 
-    payload = input_data.get("payload") or {}
-    assignments = payload.get("assignments")
+    rng = random.Random(seed)
 
-    if not isinstance(assignments, list) or len(assignments) == 0:
-        return {
-            "request_id": request_id,
-            "module": "group03_optimizer",
-            "status": "invalid_input",
-            "result": {},
-            "explanation": "Payload must include a non-empty 'assignments' list.",
-            "metrics": {"runtime_ms": round((time.perf_counter() - start_time) * 1000, 3)},
-            "error": "Invalid or empty 'assignments'.",
-        }
+    # Validate the initial timetable.
 
-    rooms_list = payload.get("rooms") if payload.get("rooms") is not None else _load_json_if_exists("rooms.json")
-    courses_list = payload.get("courses") if payload.get("courses") is not None else _load_json_if_exists("courses.json")
-    rooms, courses = _build_lookup_maps(rooms_list, courses_list)
+    errors = validate_assignments(
+        assignments,
+        environment
+    )
 
-    if not rooms:
-        return {
-            "request_id": request_id,
-            "module": "group03_optimizer",
-            "status": "invalid_input",
-            "result": {},
-            "explanation": "No room definitions provided in payload or data/rooms.json.",
-            "metrics": {"runtime_ms": round((time.perf_counter() - start_time) * 1000, 3)},
-            "error": "Missing room definitions.",
-        }
-
-    valid, reason = is_feasible(assignments, rooms, courses)
-    if not valid:
-        return {
-            "request_id": request_id,
-            "module": "group03_optimizer",
-            "status": "no_solution",
-            "result": {},
-            "explanation": f"Initial timetable violates hard constraints: {reason}",
-            "metrics": {"runtime_ms": round((time.perf_counter() - start_time) * 1000, 3)},
-            "error": reason,
-        }
-
-    preferences = payload.get("preferences", {})
-    seed = int(payload.get("seed", 42))
-    algorithm = str(payload.get("algorithm", "simulated_annealing")).lower()
-
-    initial_cost = compute_objective(assignments, rooms, courses, preferences)
-
-    if algorithm == "hill_climbing":
-        best_assignments, final_cost, iterations = hill_climbing(
-            assignments, rooms, courses, preferences
+    if errors:
+        raise ValueError(
+            "Initial timetable is infeasible: "
+            + "; ".join(errors)
         )
-        algo_used = "hill_climbing"
-    elif algorithm == "both":
-        hc_assign, hc_cost, hc_iter = hill_climbing(assignments, rooms, courses, preferences)
-        sa_assign, sa_cost, sa_iter = simulated_annealing(
-            assignments, rooms, courses, preferences, seed=seed
-        )
-        if sa_cost <= hc_cost:
-            best_assignments, final_cost, iterations = sa_assign, sa_cost, sa_iter
-            algo_used = "simulated_annealing"
-        else:
-            best_assignments, final_cost, iterations = hc_assign, hc_cost, hc_iter
-            algo_used = "hill_climbing"
-    else:
-        best_assignments, final_cost, iterations = simulated_annealing(
-            assignments, rooms, courses, preferences, seed=seed
-        )
-        algo_used = "simulated_annealing"
 
-    runtime_ms = round((time.perf_counter() - start_time) * 1000, 3)
-    improvement = round(initial_cost - final_cost, 6)
+    # Preserve the original timetable.
+
+    current = deepcopy(assignments)
+
+    initial_cost = calculate_objective_cost(
+        current,
+        environment,
+        preferences
+    )
+
+    current_cost = initial_cost
+
+    iterations = 0
+    improvements = 0
+
+    cost_history = [initial_cost]
+
+    termination_reason = "iteration_limit"
+
+    # Main optimization loop.
+
+    for _ in range(max_iterations):
+
+        iterations += 1
+
+        # Generate feasible neighbors.
+
+        neighbors = generate_neighbors(
+            current,
+            environment
+        )
+
+        if not neighbors:
+
+            termination_reason = "no_neighbors"
+            break
+
+        # Evaluate all feasible neighbors.
+
+        evaluated_neighbors = [
+            (
+                calculate_objective_cost(
+                    neighbor,
+                    environment,
+                    preferences
+                ),
+                neighbor
+            )
+            for neighbor in neighbors
+        ]
+
+        # Find the lowest neighbor cost.
+
+        best_cost = min(
+            cost
+            for cost, _ in evaluated_neighbors
+        )
+
+        # Stop when no improvement exists.
+
+        if best_cost >= current_cost - 1e-12:
+
+            termination_reason = "local_optimum"
+            break
+
+        # Collect equally good neighbors.
+
+        best_neighbors = [
+            neighbor
+            for cost, neighbor in evaluated_neighbors
+            if abs(cost - best_cost) <= 1e-12
+        ]
+
+        # Random tie-breaking with fixed seed.
+
+        current = deepcopy(
+            rng.choice(best_neighbors)
+        )
+
+        current_cost = calculate_objective_cost(
+            current,
+            environment,
+            preferences
+        )
+
+        improvements += 1
+
+        cost_history.append(current_cost)
+
+    # Validate the final allocation.
+
+    final_errors = validate_assignments(
+        current,
+        environment,
+        assignments
+    )
+
+    if final_errors:
+        raise RuntimeError(
+            "Hill Climbing produced an invalid allocation."
+        )
+
+    # Calculate execution time.
+
+    runtime_ms = (
+        time.perf_counter() - start_time
+    ) * 1000
+
+    # Return optimization results.
 
     return {
-        "request_id": request_id,
-        "module": "group03_optimizer",
-        "status": "success",
-        "result": {
-            "assignments": best_assignments,
-            "objective_before": initial_cost,
-            "objective_after": final_cost,
-            "improvement": improvement,
-            "algorithm": algo_used,
-            "seed": seed,
-            "iterations": iterations,
-        },
-        "explanation": (
-            f"Optimized {len(best_assignments)} assignments using {algo_used} (seed={seed}). "
-            f"Soft cost changed from {initial_cost} to {final_cost} while preserving all hard constraints."
-        ),
-        "metrics": {
-            "runtime_ms": runtime_ms,
-            "iterations": iterations,
-        },
-        "error": None,
+        "algorithm": "Hill Climbing",
+        "assignments": current,
+        "initial_cost": initial_cost,
+        "final_cost": current_cost,
+        "cost_reduction": initial_cost - current_cost,
+        "iterations": iterations,
+        "improvements": improvements,
+        "runtime_ms": runtime_ms,
+        "seed": seed,
+        "cost_history": cost_history,
+        "termination_reason": termination_reason
     }
+# ==========================================
+# Simulated Annealing - Cooling Schedule
+# ==========================================
+
+def exponential_schedule(
+    iteration: int,
+    initial_temperature: float = 0.05,
+    cooling_rate: float = 0.005,
+    limit: int = 1000
+) -> float:
+    """
+    Calculate the exponential cooling temperature.
+
+    Based on AIMA Python's exponential
+    schedule concept.
+    """
+
+    if iteration >= limit:
+        return 0.0
+
+    return initial_temperature * math.exp(
+        -cooling_rate * iteration
+    )
+# ==========================================
+# Simulated Annealing - Acceptance Probability
+# ==========================================
+
+def acceptance_probability(
+    current_cost: float,
+    candidate_cost: float,
+    temperature: float
+) -> float:
+    """
+    Calculate the probability of accepting
+    a candidate solution.
+
+    Adapted for objective cost minimization.
+    """
+
+    # Calculate the cost difference.
+
+    delta_cost = candidate_cost - current_cost
+
+    # Always accept better or equal solutions.
+
+    if delta_cost <= 0:
+        return 1.0
+
+    # Reject worse solutions at zero temperature.
+
+    if temperature <= 0:
+        return 0.0
+
+    # Calculate probability for worse solutions.
+
+    return math.exp(
+        -delta_cost / temperature
+    )
+# ==========================================
+# Simulated Annealing Algorithm
+# ==========================================
+
+def simulated_annealing(
+    assignments: list,
+    environment: dict,
+    preferences: dict,
+    seed: int = DEFAULT_SEED,
+    max_iterations: int = 1000,
+    initial_temperature: float = 0.05,
+    cooling_rate: float = 0.005
+) -> dict:
+    """
+    Optimize a feasible timetable using
+    Simulated Annealing.
+
+    Based on AIMA Python local search concepts,
+    adapted for objective cost minimization.
+    """
+
+    start_time = time.perf_counter()
+
+    # Initialize reproducible random generator.
+
+    rng = random.Random(seed)
+
+    # Validate the initial timetable.
+
+    errors = validate_assignments(
+        assignments,
+        environment
+    )
+
+    if errors:
+        raise ValueError(
+            "Initial timetable is infeasible: "
+            + "; ".join(errors)
+        )
+
+    # Initialize current solution.
+
+    current = deepcopy(assignments)
+
+    initial_cost = calculate_objective_cost(
+        current,
+        environment,
+        preferences
+    )
+
+    current_cost = initial_cost
+
+    # Initialize best solution.
+
+    best = deepcopy(current)
+    best_cost = current_cost
+
+    # Initialize performance counters.
+
+    iterations = 0
+    improvements = 0
+    accepted_moves = 0
+    accepted_worse_moves = 0
+    rejected_moves = 0
+
+    cost_history = [initial_cost]
+    best_cost_history = [initial_cost]
+    temperature_history = []
+
+    termination_reason = "iteration_limit"
+
+    # Main optimization loop.
+
+    for iteration in range(max_iterations):
+
+        # Calculate current temperature.
+
+        temperature = exponential_schedule(
+            iteration,
+            initial_temperature,
+            cooling_rate,
+            max_iterations
+        )
+
+        if temperature <= 0:
+
+            termination_reason = "zero_temperature"
+            break
+
+        iterations += 1
+
+        temperature_history.append(temperature)
+
+        # Generate feasible neighbors.
+
+        neighbors = generate_neighbors(
+            current,
+            environment
+        )
+
+        if not neighbors:
+
+            termination_reason = "no_neighbors"
+            break
+
+        # Select a random feasible neighbor.
+
+        candidate = rng.choice(neighbors)
+
+        candidate_cost = calculate_objective_cost(
+            candidate,
+            environment,
+            preferences
+        )
+
+        # Calculate acceptance probability.
+
+        probability = acceptance_probability(
+            current_cost,
+            candidate_cost,
+            temperature
+        )
+
+        # Decide whether to accept the candidate.
+
+        if rng.random() < probability:
+
+            accepted_moves += 1
+
+            if candidate_cost > current_cost:
+
+                accepted_worse_moves += 1
+
+            current = deepcopy(candidate)
+            current_cost = candidate_cost
+
+            # Update best solution.
+
+            if current_cost < best_cost:
+
+                best = deepcopy(current)
+                best_cost = current_cost
+
+                improvements += 1
+
+        else:
+
+            rejected_moves += 1
+
+        # Record optimization history.
+
+        cost_history.append(current_cost)
+        best_cost_history.append(best_cost)
+
+    # Validate the best allocation.
+
+    final_errors = validate_assignments(
+        best,
+        environment,
+        assignments
+    )
+
+    if final_errors:
+        raise RuntimeError(
+            "Simulated Annealing produced "
+            "an invalid allocation."
+        )
+
+    # Calculate execution time.
+
+    runtime_ms = (
+        time.perf_counter() - start_time
+    ) * 1000
+
+    # Return optimization results.
+
+    return {
+        "algorithm": "Simulated Annealing",
+        "assignments": best,
+        "initial_cost": initial_cost,
+        "final_cost": best_cost,
+        "cost_reduction": initial_cost - best_cost,
+        "iterations": iterations,
+        "improvements": improvements,
+        "accepted_moves": accepted_moves,
+        "accepted_worse_moves": accepted_worse_moves,
+        "rejected_moves": rejected_moves,
+        "runtime_ms": runtime_ms,
+        "seed": seed,
+        "initial_temperature": initial_temperature,
+        "cooling_rate": cooling_rate,
+        "cost_history": cost_history,
+        "best_cost_history": best_cost_history,
+        "temperature_history": temperature_history,
+        "termination_reason": termination_reason
+    }
+# ==========================================
+# Algorithm comparison
+# ==========================================
+
+def compare_algorithms(
+    assignments: list,
+    environment: dict,
+    preferences: dict,
+    seed: int = DEFAULT_SEED,
+    max_iterations: int = 1000
+) -> dict:
+    """
+    Compare Hill Climbing and Simulated Annealing
+    using the same initial timetable.
+
+    Select the algorithm with the lowest final cost.
+    Use runtime as a tie-breaker.
+    """
+
+    # Execute Hill Climbing.
+
+    hc_result = hill_climbing(
+        deepcopy(assignments),
+        environment,
+        preferences,
+        seed=seed,
+        max_iterations=max_iterations
+    )
+
+    # Execute Simulated Annealing.
+
+    sa_result = simulated_annealing(
+        deepcopy(assignments),
+        environment,
+        preferences,
+        seed=seed,
+        max_iterations=max_iterations
+    )
+
+    # Collect both results.
+
+    results = [
+        hc_result,
+        sa_result
+    ]
+
+    # Select the best result.
+
+    best_result = min(
+        results,
+        key=lambda result: (
+            result["final_cost"],
+            result["runtime_ms"]
+        )
+    )
+
+    # Calculate percentage improvement.
+
+    initial_cost = best_result["initial_cost"]
+    final_cost = best_result["final_cost"]
+
+    if initial_cost > 0:
+
+        improvement_percentage = (
+            (initial_cost - final_cost)
+            / initial_cost
+        ) * 100
+
+    else:
+
+        improvement_percentage = 0.0
+
+    # Return comparison results.
+
+    return {
+        "hill_climbing": hc_result,
+        "simulated_annealing": sa_result,
+        "best_algorithm": best_result["algorithm"],
+        "best_assignments": deepcopy(
+            best_result["assignments"]
+        ),
+        "initial_cost": initial_cost,
+        "final_cost": final_cost,
+        "cost_reduction": initial_cost - final_cost,
+        "improvement_percentage": improvement_percentage,
+        "seed": seed
+    }
+# ==========================================
+# Standard Module Entry Point
+# ==========================================
+
+def run(input_data: dict) -> dict:
+    """
+    Standard public entry point for Group 3.
+
+    Receives a feasible timetable, executes
+    Hill Climbing and Simulated Annealing,
+    and returns the best feasible allocation
+    using the shared response contract.
+    """
+
+    start_time = time.perf_counter()
+
+    request_id = None
+
+    # Extract request identifier safely.
+
+    if isinstance(input_data, dict):
+
+        candidate_id = input_data.get("request_id")
+
+        if isinstance(candidate_id, str) and candidate_id.strip():
+            request_id = candidate_id
+
+    try:
+
+        # Step 1: Validate the incoming request.
+
+        errors = validate_optimizer_input(input_data)
+
+        if errors:
+
+            return invalid_input_response(
+                request_id,
+                MODULE_NAME,
+                "; ".join(errors)
+            )
+
+        # Step 2: Extract request payload.
+
+        payload = input_data["payload"]
+
+        assignments = payload["assignments"]
+        preferences = payload["preferences"]
+        seed = payload["seed"]
+
+        # Step 3: Load the shared environment.
+
+        environment = load_environment()
+
+        # Step 4: Validate the shared environment.
+
+        environment_errors = validate_environment(
+            environment
+        )
+
+        if environment_errors:
+
+            return error_response(
+                request_id,
+                MODULE_NAME,
+                "; ".join(environment_errors)
+            )
+
+        # Step 5: Validate initial timetable.
+
+        assignment_errors = validate_assignments(
+            assignments,
+            environment
+        )
+
+        if assignment_errors:
+
+            return invalid_input_response(
+                request_id,
+                MODULE_NAME,
+                "Initial timetable is infeasible: "
+                + "; ".join(assignment_errors)
+            )
+
+        # Step 6: Execute both algorithms.
+
+        comparison = compare_algorithms(
+            assignments,
+            environment,
+            preferences,
+            seed=seed
+        )
+
+        # Step 7: Extract best allocation.
+
+        best_assignments = comparison[
+            "best_assignments"
+        ]
+
+        # Step 8: Validate the final allocation.
+
+        final_errors = validate_assignments(
+            best_assignments,
+            environment,
+            assignments
+        )
+
+        if final_errors:
+
+            return error_response(
+                request_id,
+                MODULE_NAME,
+                "Final allocation is infeasible: "
+                + "; ".join(final_errors)
+            )
+
+        # Step 9: Prepare optimization results.
+
+        result = {
+            "assignments": best_assignments,
+            "best_algorithm": comparison[
+                "best_algorithm"
+            ],
+            "initial_cost": comparison[
+                "initial_cost"
+            ],
+            "final_cost": comparison[
+                "final_cost"
+            ],
+            "cost_reduction": comparison[
+                "cost_reduction"
+            ],
+            "improvement_percentage": comparison[
+                "improvement_percentage"
+            ]
+        }
+
+                # Step 10: Extract algorithm metrics.
+
+        hc = comparison["hill_climbing"]
+        sa = comparison["simulated_annealing"]
+
+        # Backward compatibility with the earlier Group 3 API.
+
+        algorithm_aliases = {
+            "Hill Climbing": "hill_climbing",
+            "Simulated Annealing": "simulated_annealing"
+        }
+
+        selected_algorithm = algorithm_aliases[
+            result["best_algorithm"]
+        ]
+
+        selected_metrics = (
+            hc if selected_algorithm == "hill_climbing" else sa
+        )
+
+        result.update({
+            "objective_before": result["initial_cost"],
+            "objective_after": result["final_cost"],
+            "improvement": result["cost_reduction"],
+            "algorithm": selected_algorithm,
+            "seed": seed,
+            "iterations": selected_metrics["iterations"]
+        })
+
+        # Step 11: Prepare performance metrics.
+
+        metrics = {
+            "runtime_ms": (
+                time.perf_counter() - start_time
+            ) * 1000,
+
+            "seed": seed,
+
+            "iterations": (
+                hc["iterations"]
+                + sa["iterations"]
+            ),
+
+            "hill_climbing": {
+                "initial_cost": hc["initial_cost"],
+                "final_cost": hc["final_cost"],
+                "iterations": hc["iterations"],
+                "improvements": hc["improvements"],
+                "runtime_ms": hc["runtime_ms"],
+                "termination_reason": hc[
+                    "termination_reason"
+                ]
+            },
+
+            "simulated_annealing": {
+                "initial_cost": sa["initial_cost"],
+                "final_cost": sa["final_cost"],
+                "iterations": sa["iterations"],
+                "improvements": sa["improvements"],
+                "accepted_moves": sa[
+                    "accepted_moves"
+                ],
+                "accepted_worse_moves": sa[
+                    "accepted_worse_moves"
+                ],
+                "rejected_moves": sa[
+                    "rejected_moves"
+                ],
+                "runtime_ms": sa["runtime_ms"],
+                "termination_reason": sa[
+                    "termination_reason"
+                ]
+            }
+        }
+
+        # Step 12: Generate explanation.
+
+        explanation = (
+            f"Optimization completed successfully. "
+            f"Selected algorithm: "
+            f"{result['best_algorithm']}. "
+            f"Initial cost: "
+            f"{result['initial_cost']:.4f}. "
+            f"Final cost: "
+            f"{result['final_cost']:.4f}. "
+            f"Improvement: "
+            f"{result['improvement_percentage']:.2f}%. "
+            f"All implemented hard constraints preserved."
+        )
+
+        # Step 13: Return standard response.
+
+        return success_response(
+            request_id,
+            MODULE_NAME,
+            result,
+            explanation,
+            metrics
+        )
+
+    except Exception as exc:
+
+        return error_response(
+            request_id,
+            MODULE_NAME,
+            f"{type(exc).__name__}: {exc}"
+        )

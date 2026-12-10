@@ -1,0 +1,6 @@
+seed,initial_temperature,cooling_rate,max_iterations,initial_cost,final_cost,improvement_pct,capacity_cost,preference_cost,movement_cost,runtime_ms,room_utilization_pct,acceptance_rate_pct,accepted_worse_moves,validation
+42,0.05,0.005,1000,0.161062,0.08379,47.98,0.092579,0.125,0.0,48159.5,90.74,32.9,137,PASS
+123,0.05,0.005,1000,0.161062,0.094831,41.12,0.099663,0.15,0.0,46322.819,90.03,36.7,138,PASS
+2026,0.05,0.005,1000,0.161062,0.096141,40.31,0.117282,0.125,0.0,46545.102,88.27,34.3,143,PASS
+100,0.05,0.005,1000,0.161062,0.087599,45.61,0.115198,0.1,0.0,47269.622,88.48,37.3,159,PASS
+200,0.05,0.005,1000,0.161062,0.074623,53.67,0.104246,0.075,0.0,45767.528,89.58,34.9,148,PASS

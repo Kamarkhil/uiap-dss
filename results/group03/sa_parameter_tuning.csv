@@ -1,0 +1,6 @@
+configuration,seed,initial_temperature,cooling_rate,max_iterations,initial_cost,final_cost,improvement_pct,runtime_ms,acceptance_rate_pct,room_utilization_pct,accepted_worse_moves,validation
+SA-01,42,1.0,0.005,1000,0.161062,0.129018,19.9,43218.917,82.3,86.2,361,PASS
+SA-02,42,0.1,0.005,1000,0.161062,0.111736,30.63,47985.964,50.0,88.15,198,PASS
+SA-03,42,0.05,0.005,1000,0.161062,0.08379,47.98,52204.964,32.9,90.74,137,PASS
+SA-04,42,0.01,0.005,1000,0.161062,0.090933,43.54,64508.557,14.3,89.31,47,PASS
+SA-05,42,0.01,0.01,1000,0.161062,0.090933,43.54,55031.128,10.1,89.31,29,PASS

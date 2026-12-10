@@ -1,168 +1,394 @@
-import copy
-from modules.group03_optimizer import is_feasible, run
+
+"""
+Group 3 - Resource Allocation Optimizer Tests.
+
+University Intelligent Academic Planning
+and Decision Support System (UIAP-DSS).
+"""
+
+import pytest
+
+from copy import deepcopy
+
+from shared.loader import load_environment
+from shared.contracts import build_request
+from shared.contract_validation import validate_response
+
+from modules.group03_optimizer import (
+    hill_climbing,
+    simulated_annealing,
+    compare_algorithms,
+    validate_assignments,
+    generate_swap_neighbors,
+    generate_neighbors,
+    run
+)
 
 
-SAMPLE_ROOMS = [
-    {
-        "room_id": "R_SMALL",
-        "building": "B1",
-        "capacity": 30,
-        "equipment": ["projector", "whiteboard"],
-        "status": "available",
-    },
-    {
-        "room_id": "R_LARGE",
-        "building": "B2",
-        "capacity": 100,
-        "equipment": ["projector", "whiteboard"],
-        "status": "available",
-    },
-    {
-        "room_id": "R_TINY",
-        "building": "B1",
-        "capacity": 15,
-        "equipment": ["whiteboard"],
-        "status": "available",
-    },
-]
+# ==========================================
+# Shared Test Fixtures
+# ==========================================
 
-SAMPLE_COURSES = [
-    {
-        "course_id": "AI501",
-        "lecturer_id": "L01",
-        "enrollment": 28,
-        "required_equipment": ["projector"],
-    },
-    {
-        "course_id": "CS502",
-        "lecturer_id": "L02",
-        "enrollment": 25,
-        "required_equipment": ["projector"],
-    },
-]
+@pytest.fixture
+def environment():
+    return load_environment()
 
 
-def test_t1_feasible_inefficient_timetable_improves():
-    """T1: Feasible but inefficient timetable -> improved or equal objective."""
-    inefficient = [
-        {"course_id": "AI501", "room_id": "R_LARGE", "slot_id": "MON_09"},
-    ]
-    response = run(
+@pytest.fixture
+def inefficient_assignments():
+    return [
         {
-            "request_id": "T1",
-            "task": "optimize_allocation",
-            "payload": {
-                "assignments": inefficient,
-                "preferences": {"preferred_rooms": {"AI501": "R_SMALL"}},
-                "seed": 42,
-                "algorithm": "both",
-                "rooms": SAMPLE_ROOMS,
-                "courses": SAMPLE_COURSES,
-            },
-        }
-    )
-    assert response["status"] == "success"
-    res = response["result"]
-    assert res["objective_after"] <= res["objective_before"]
-    assert res["assignments"][0]["room_id"] == "R_SMALL"
-
-
-def test_t2_already_optimized_timetable_no_degradation():
-    """T2: Already optimized timetable -> no unnecessary degradation."""
-    optimal = [
-        {"course_id": "AI501", "room_id": "R_SMALL", "slot_id": "MON_09"},
-    ]
-    response = run(
-        {
-            "request_id": "T2",
-            "task": "optimize_allocation",
-            "payload": {
-                "assignments": optimal,
-                "preferences": {"preferred_rooms": {"AI501": "R_SMALL"}},
-                "seed": 42,
-                "algorithm": "simulated_annealing",
-                "rooms": SAMPLE_ROOMS,
-                "courses": SAMPLE_COURSES,
-            },
-        }
-    )
-    assert response["status"] == "success"
-    res = response["result"]
-    assert res["objective_after"] == res["objective_before"]
-    assert res["assignments"][0]["room_id"] == "R_SMALL"
-
-
-def test_t3_invalid_room_assignment_rejected():
-    """T3: Proposed invalid room swap/assignment -> rejected."""
-    rooms_map = {r["room_id"]: r for r in SAMPLE_ROOMS}
-    courses_map = {c["course_id"]: c for c in SAMPLE_COURSES}
-
-    # R_TINY has capacity 15 (< 28) and lacks projector
-    invalid_swap = [
-        {"course_id": "AI501", "room_id": "R_TINY", "slot_id": "MON_09"},
-    ]
-    valid, _ = is_feasible(invalid_swap, rooms_map, courses_map)
-    assert valid is False
-
-    response = run(
-        {
-            "request_id": "T3",
-            "task": "optimize_allocation",
-            "payload": {
-                "assignments": invalid_swap,
-                "rooms": SAMPLE_ROOMS,
-                "courses": SAMPLE_COURSES,
-            },
-        }
-    )
-    assert response["status"] == "no_solution"
-
-
-def test_t4_fixed_random_seed_reproducible():
-    """T4: Fixed random seed -> reproducible output."""
-    start = [
-        {"course_id": "AI501", "room_id": "R_LARGE", "slot_id": "MON_09"},
-        {"course_id": "CS502", "room_id": "R_SMALL", "slot_id": "MON_09"},
-    ]
-    req = {
-        "request_id": "T4",
-        "task": "optimize_allocation",
-        "payload": {
-            "assignments": copy.deepcopy(start),
-            "preferences": {"preferred_rooms": {"AI501": "R_SMALL"}},
-            "seed": 123,
-            "algorithm": "simulated_annealing",
-            "rooms": SAMPLE_ROOMS,
-            "courses": SAMPLE_COURSES,
+            "course_id": "AI501",
+            "room_id": "R101",
+            "slot_id": "MON_09"
         },
-    }
-    res1 = run(copy.deepcopy(req))["result"]
-    res2 = run(copy.deepcopy(req))["result"]
-    assert res1["assignments"] == res2["assignments"]
-    assert res1["objective_after"] == res2["objective_after"]
-
-
-def test_t5_group4_timetable_compatible_format():
-    """T5: Group 4 timetable -> compatible output format."""
-    g4_output = [
-        {"course_id": "AI501", "room_id": "R_LARGE", "slot_id": "MON_09"},
-        {"course_id": "CS502", "room_id": "R_SMALL", "slot_id": "TUE_11"},
-    ]
-    response = run(
         {
-            "request_id": "REQ004",
-            "task": "optimize_allocation",
-            "payload": {
-                "assignments": g4_output,
-                "preferences": {},
-                "seed": 7,
-                "rooms": SAMPLE_ROOMS,
-                "courses": SAMPLE_COURSES,
-            },
+            "course_id": "AI501",
+            "room_id": "R201",
+            "slot_id": "MON_11"
+        }
+    ]
+
+
+@pytest.fixture
+def preferences():
+    return {
+        "preferred_buildings": {
+            "AI501": ["B1"]
+        }
+    }
+
+
+# ==========================================
+# T1 - Inefficient Feasible Timetable
+# ==========================================
+
+@pytest.mark.parametrize(
+    "algorithm",
+    [hill_climbing, simulated_annealing]
+)
+def test_t1_inefficient_timetable(
+    algorithm,
+    environment,
+    inefficient_assignments,
+    preferences
+):
+    original = deepcopy(inefficient_assignments)
+
+    assert not validate_assignments(
+        original, environment
+    )
+
+    result = algorithm(
+        inefficient_assignments,
+        environment,
+        preferences,
+        seed=42
+    )
+
+    assert result["final_cost"] <= result["initial_cost"]
+
+    assert not validate_assignments(
+        result["assignments"],
+        environment,
+        original
+    )
+
+    assert inefficient_assignments == original
+
+
+# ==========================================
+# T2 - Already Optimized Timetable
+# ==========================================
+
+@pytest.mark.parametrize(
+    "algorithm",
+    [hill_climbing, simulated_annealing]
+)
+def test_t2_already_optimized(
+    algorithm,
+    environment,
+    preferences
+):
+    assignments = [
+        {
+            "course_id": "AI501",
+            "room_id": "R102",
+            "slot_id": "MON_09"
+        },
+        {
+            "course_id": "AI501",
+            "room_id": "R102",
+            "slot_id": "MON_11"
+        }
+    ]
+
+    result = algorithm(
+        assignments,
+        environment,
+        preferences,
+        seed=42
+    )
+
+    assert result["initial_cost"] == pytest.approx(0.0)
+    assert result["final_cost"] == pytest.approx(0.0)
+
+    assert not validate_assignments(
+        result["assignments"],
+        environment,
+        assignments
+    )
+
+
+# ==========================================
+# T3 - Invalid Room Swap Rejection
+# ==========================================
+
+def test_t3_invalid_room_swap(environment):
+
+    assignments = [
+        {
+            "course_id": "AI501",
+            "room_id": "R102",
+            "slot_id": "MON_09"
+        },
+        {
+            "course_id": "AI502",
+            "room_id": "R101",
+            "slot_id": "MON_09"
+        }
+    ]
+
+    assert not validate_assignments(
+        assignments, environment
+    )
+
+    invalid_swap = deepcopy(assignments)
+
+    invalid_swap[0]["room_id"] = "R101"
+    invalid_swap[1]["room_id"] = "R102"
+
+    errors = validate_assignments(
+        invalid_swap, environment
+    )
+
+    assert any("RULE001" in error for error in errors)
+
+    neighbors = generate_swap_neighbors(
+        assignments, environment
+    )
+
+    assert len(neighbors) == 0
+    assert invalid_swap not in neighbors
+
+
+# ==========================================
+# T4 - Fixed Seed Reproducibility
+# ==========================================
+
+@pytest.mark.parametrize(
+    "algorithm",
+    [hill_climbing, simulated_annealing]
+)
+def test_t4_reproducibility(
+    algorithm,
+    environment,
+    inefficient_assignments,
+    preferences
+):
+    first = algorithm(
+        inefficient_assignments,
+        environment,
+        preferences,
+        seed=42
+    )
+
+    second = algorithm(
+        inefficient_assignments,
+        environment,
+        preferences,
+        seed=42
+    )
+
+    assert first["assignments"] == second["assignments"]
+
+    assert first["final_cost"] == second["final_cost"]
+
+    assert first["iterations"] == second["iterations"]
+
+    assert first["cost_history"] == second["cost_history"]
+
+    assert first["improvements"] == second["improvements"]
+
+
+# ==========================================
+# T5 - Mock Group 4 Compatibility
+# ==========================================
+
+def test_t5_mock_group04_compatibility(
+    environment,
+    inefficient_assignments,
+    preferences
+):
+    """
+    Uses a mock feasible timetable representing
+    the expected Group 4 assignment structure.
+
+    Actual Group 4 integration remains pending.
+    """
+
+    mock_group04_assignments = deepcopy(
+        inefficient_assignments
+    )
+
+    request = build_request(
+        task="optimize_allocation",
+        payload={
+            "assignments": mock_group04_assignments,
+            "preferences": preferences,
+            "seed": 42
         }
     )
-    for key in ("request_id", "module", "status", "result", "explanation", "metrics", "error"):
-        assert key in response
+
+    response = run(request)
+
+    errors = validate_response(
+        response,
+        expected_request_id=request["request_id"],
+        expected_module="group03_optimizer"
+    )
+
+    assert errors == []
     assert response["status"] == "success"
-    for item in response["result"]["assignments"]:
-        assert {"course_id", "room_id", "slot_id"}.issubset(item.keys())
+    assert response["error"] is None
+
+    result = response["result"]
+
+    assert result["final_cost"] <= result["initial_cost"]
+
+    assert not validate_assignments(
+        result["assignments"],
+        environment,
+        inefficient_assignments
+    )
+
+    assert mock_group04_assignments == inefficient_assignments
+
+
+# ==========================================
+# Additional Test - Invalid Input
+# ==========================================
+
+def test_invalid_input():
+
+    request = build_request(
+        task="optimize_allocation",
+        payload={
+            "assignments": [],
+            "preferences": {},
+            "seed": 42
+        }
+    )
+
+    response = run(request)
+
+    assert response["status"] == "invalid_input"
+    assert response["error"] is not None
+
+
+# ==========================================
+# Additional Test - Infeasible Timetable
+# ==========================================
+
+def test_infeasible_timetable():
+
+    request = build_request(
+        task="optimize_allocation",
+        payload={
+            "assignments": [
+                {
+                    "course_id": "AI501",
+                    "room_id": "R303",
+                    "slot_id": "MON_09"
+                }
+            ],
+            "preferences": {},
+            "seed": 42
+        }
+    )
+
+    response = run(request)
+
+    assert response["status"] == "invalid_input"
+
+
+# ==========================================
+# Additional Test - Fixed Assignment
+# ==========================================
+
+def test_fixed_assignment(environment):
+
+    assignments = [
+        {
+            "course_id": "AI501",
+            "room_id": "R103",
+            "slot_id": "MON_09",
+            "fixed": True
+        },
+        {
+            "course_id": "AI502",
+            "room_id": "R101",
+            "slot_id": "MON_09"
+        }
+    ]
+
+    original = deepcopy(assignments)
+
+    neighbors = generate_neighbors(
+        assignments, environment
+    )
+
+    assert len(neighbors) > 0
+
+    for neighbor in neighbors:
+
+        assert neighbor[0] == original[0]
+
+        assert not validate_assignments(
+            neighbor,
+            environment,
+            original
+        )
+
+    assert assignments == original
+
+
+# ==========================================
+# Additional Test - Algorithm Comparison
+# ==========================================
+
+def test_algorithm_comparison(
+    environment,
+    inefficient_assignments,
+    preferences
+):
+    result = compare_algorithms(
+        inefficient_assignments,
+        environment,
+        preferences,
+        seed=42
+    )
+
+    hc_cost = result["hill_climbing"]["final_cost"]
+
+    sa_cost = result["simulated_annealing"]["final_cost"]
+
+    assert result["final_cost"] == min(hc_cost, sa_cost)
+
+    assert result["final_cost"] <= result["initial_cost"]
+
+    assert not validate_assignments(
+        result["best_assignments"],
+        environment,
+        inefficient_assignments
+    )
