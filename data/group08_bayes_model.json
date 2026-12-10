@@ -1,0 +1,253 @@
+{
+  "model_version": "1.0",
+  "parameter_source": "synthetic_assumptions",
+  "note": "All values are synthetic assumptions for the simulated university.",
+  "query_variable": "Available",
+  "topological_order": [
+    "ScheduledUse",
+    "EquipmentFault",
+    "UnexpectedEvent",
+    "Maintenance",
+    "MaintenanceReported",
+    "Available",
+    "SensorOccupied"
+  ],
+  "edges": [
+    [
+      "EquipmentFault",
+      "Maintenance"
+    ],
+    [
+      "Maintenance",
+      "MaintenanceReported"
+    ],
+    [
+      "ScheduledUse",
+      "Available"
+    ],
+    [
+      "Maintenance",
+      "Available"
+    ],
+    [
+      "UnexpectedEvent",
+      "Available"
+    ],
+    [
+      "Available",
+      "SensorOccupied"
+    ]
+  ],
+  "variables": {
+    "ScheduledUse": {
+      "description": "The timetable already has a class in this room for the slot.",
+      "parents": [],
+      "cpt": [
+        {
+          "given": {},
+          "true": 0.35,
+          "false": 0.65
+        }
+      ]
+    },
+    "EquipmentFault": {
+      "description": "Projector, computers or other equipment is faulty.",
+      "parents": [],
+      "cpt": [
+        {
+          "given": {},
+          "true": 0.05,
+          "false": 0.95
+        }
+      ]
+    },
+    "UnexpectedEvent": {
+      "description": "An unreported event (exam, meeting, visit) occupies the room.",
+      "parents": [],
+      "cpt": [
+        {
+          "given": {},
+          "true": 0.08,
+          "false": 0.92
+        }
+      ]
+    },
+    "Maintenance": {
+      "description": "Maintenance work is actually taking place.",
+      "parents": [
+        "EquipmentFault"
+      ],
+      "cpt": [
+        {
+          "given": {
+            "EquipmentFault": true
+          },
+          "true": 0.6,
+          "false": 0.4
+        },
+        {
+          "given": {
+            "EquipmentFault": false
+          },
+          "true": 0.03,
+          "false": 0.97
+        }
+      ]
+    },
+    "MaintenanceReported": {
+      "description": "A maintenance notice has reached the system (a noisy report).",
+      "parents": [
+        "Maintenance"
+      ],
+      "cpt": [
+        {
+          "given": {
+            "Maintenance": true
+          },
+          "true": 0.85,
+          "false": 0.15
+        },
+        {
+          "given": {
+            "Maintenance": false
+          },
+          "true": 0.02,
+          "false": 0.98
+        }
+      ]
+    },
+    "Available": {
+      "description": "The room can really be used for a new class in the slot.",
+      "parents": [
+        "ScheduledUse",
+        "Maintenance",
+        "UnexpectedEvent"
+      ],
+      "cpt": [
+        {
+          "given": {
+            "ScheduledUse": false,
+            "Maintenance": false,
+            "UnexpectedEvent": false
+          },
+          "true": 0.97,
+          "false": 0.03
+        },
+        {
+          "given": {
+            "ScheduledUse": false,
+            "Maintenance": false,
+            "UnexpectedEvent": true
+          },
+          "true": 0.25,
+          "false": 0.75
+        },
+        {
+          "given": {
+            "ScheduledUse": false,
+            "Maintenance": true,
+            "UnexpectedEvent": false
+          },
+          "true": 0.05,
+          "false": 0.95
+        },
+        {
+          "given": {
+            "ScheduledUse": false,
+            "Maintenance": true,
+            "UnexpectedEvent": true
+          },
+          "true": 0.0,
+          "false": 1.0
+        },
+        {
+          "given": {
+            "ScheduledUse": true,
+            "Maintenance": false,
+            "UnexpectedEvent": false
+          },
+          "true": 0.08,
+          "false": 0.92
+        },
+        {
+          "given": {
+            "ScheduledUse": true,
+            "Maintenance": false,
+            "UnexpectedEvent": true
+          },
+          "true": 0.02,
+          "false": 0.98
+        },
+        {
+          "given": {
+            "ScheduledUse": true,
+            "Maintenance": true,
+            "UnexpectedEvent": false
+          },
+          "true": 0.01,
+          "false": 0.99
+        },
+        {
+          "given": {
+            "ScheduledUse": true,
+            "Maintenance": true,
+            "UnexpectedEvent": true
+          },
+          "true": 0.0,
+          "false": 1.0
+        }
+      ]
+    },
+    "SensorOccupied": {
+      "description": "The door/occupancy sensor reports the room as in use (noisy).",
+      "parents": [
+        "Available"
+      ],
+      "cpt": [
+        {
+          "given": {
+            "Available": true
+          },
+          "true": 0.07,
+          "false": 0.93
+        },
+        {
+          "given": {
+            "Available": false
+          },
+          "true": 0.8,
+          "false": 0.2
+        }
+      ]
+    }
+  },
+  "room_profiles": {
+    "classroom": {
+      "EquipmentFault": 0.05
+    },
+    "laboratory": {
+      "EquipmentFault": 0.12
+    }
+  },
+  "status_evidence": {
+    "available": {},
+    "occupied": {
+      "ScheduledUse": true
+    },
+    "unavailable": {
+      "Available": false
+    },
+    "maintenance": {
+      "Maintenance": true
+    },
+    "under_maintenance": {
+      "Maintenance": true
+    },
+    "faulty": {
+      "EquipmentFault": true
+    },
+    "closed": {
+      "Available": false
+    }
+  }
+}
