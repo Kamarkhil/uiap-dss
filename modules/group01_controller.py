@@ -7,9 +7,9 @@ from time import perf_counter
 from typing import Any
 
 from shared.contracts import (
+    build_response,
     error_response,
     invalid_input_response,
-    no_solution_response,
     success_response,
 )
 from shared.contract_validation import validate_request, validate_response
@@ -230,22 +230,20 @@ def _controller_response(request_id: str, response: dict, trace: list[dict],
         "module_result": response["result"],
         "received_task": task,
         "contract_valid": True,
-        "task_executed": response["status"] == "success",
+        "task_executed": bool(trace),
         "execution_trace": trace,
     }
-    explanation = f"Goal {task} was dispatched to {response['module']}."
+    explanation = response["explanation"]
     if response["status"] == "success":
-        return success_response(request_id, MODULE_NAME, result, explanation, metrics)
-    if response["status"] == "no_solution":
-        return no_solution_response(
-            request_id, MODULE_NAME, response["explanation"], result, metrics
-        )
-    if response["status"] == "invalid_input":
-        return invalid_input_response(
-            request_id, MODULE_NAME, response["error"] or response["explanation"]
-        )
-    return error_response(
-        request_id, MODULE_NAME, response["error"] or response["explanation"]
+        explanation = f"Goal {task} was dispatched to {response['module']}."
+    return build_response(
+        request_id=request_id,
+        module=MODULE_NAME,
+        status=response["status"],
+        result=result,
+        explanation=explanation,
+        metrics=metrics,
+        error=response["error"],
     )
 
 

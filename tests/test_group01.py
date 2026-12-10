@@ -1,5 +1,5 @@
 from modules import group01_controller
-from shared.contracts import build_request, no_solution_response
+from shared.contracts import build_request, error_response, no_solution_response
 from shared.contract_validation import validate_response
 
 
@@ -90,3 +90,32 @@ def test_no_solution_from_module_is_propagated(monkeypatch):
     assert response["status"] == "no_solution"
     assert response["request_id"] == "TEST_NO_SOLUTION"
     assert response["result"]["execution_trace"][0]["status"] == "no_solution"
+
+
+def test_module_error_keeps_execution_trace(monkeypatch):
+    def module_error(module_name, task, request):
+        return error_response(
+            request_id=request["request_id"],
+            module=module_name,
+            error="Route module failed.",
+        )
+
+    monkeypatch.setattr(group01_controller, "_execute_module", module_error)
+    request = build_request(
+        "find_route",
+        {
+            "start": "Gate",
+            "goal": "Library",
+            "algorithm": "astar",
+            "blocked_edges": [],
+        },
+        request_id="TEST_ERROR_TRACE",
+    )
+
+    response = group01_controller.run(request)
+
+    assert response["status"] == "error"
+    assert response["error"] == "Route module failed."
+    assert response["result"]["task_executed"] is True
+    assert response["result"]["execution_trace"][0]["module"] == "group02_search"
+    assert response["metrics"]["execution_trace"] == response["result"]["execution_trace"]
