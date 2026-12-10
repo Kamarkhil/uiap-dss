@@ -1,0 +1,35 @@
+$ python -m pytest -q tests/test_group05.py
+.................                                                        [100%]
+17 passed in 0.03s
+
+$ python -m reports.group05_demo
+Group 5 | Classroom closure | AI501, MON_09
+Group 4 feasibility and Group 10 ranking: offline fixture
+Group 7: real inference from synthetic course, room and timetable facts
+  check_room: needs_alternative(AI501) = true
+  reserve_backup: eligible_in_slot(R102, AI501, MON_09) = true
+  reserve_alternative: eligible_in_slot(R101, AI501, MON_09) = true
+  move_class_r101: eligible_in_slot(R101, AI501, MON_09) = true
+  move_class_r102: eligible_in_slot(R102, AI501, MON_09) = true
+Planner: and_or | goal verified: True
+  Reservation approved: check_room [completed] -> reserve_alternative [approved] -> move_class_r101 [completed]
+  Final: R101, MON_09, class_can_proceed=True
+  Reservation denied: check_room [completed] -> reserve_alternative [denied] -> reserve_backup [completed] -> move_class_r102 [completed]
+  Final: R102, MON_09, class_can_proceed=True
+Worst-case actions: 4
+states_expanded: 5
+transitions_considered: 6
+runtime_ms: 0.182
+
+Cross-branch integration check
+Group 4 scheduler at 80cbafb produced the fixed AI501 session 1 candidates
+R101/MON_09 and R102/MON_09 in separate feasible schedules. Both real rows
+were supplied to Group 5 with Group 7 inference outputs. Replay reached
+class_can_proceed=True with R101 on approval and R102 on denial.
+
+Repository test baseline
+Unmodified main: 53 passed, 7 failed (Group 6 fixture absent).
+With Group 5:    70 passed, 7 failed (same Group 6 tests).
+The Group 6 generator also changes shared data formats. In an isolated
+main checkout, after generation the 7 Group 6 tests passed but 7 shared
+dataset tests failed. Shared data files are unchanged in the Group 5 work.

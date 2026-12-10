@@ -1,1 +1,93 @@
-{}
+{
+    "directed": false,
+    "cost_unit": "metres",
+    "coordinate_unit": "metres",
+    "nodes": [
+        {
+            "node_id": "Gate",
+            "name": "Main Gate",
+            "x": 30,
+            "y": 0
+        },
+        {
+            "node_id": "B1",
+            "name": "Academic Building 1",
+            "x": 0,
+            "y": 40
+        },
+        {
+            "node_id": "B2",
+            "name": "Academic Building 2",
+            "x": 60,
+            "y": 40
+        },
+        {
+            "node_id": "B3",
+            "name": "Academic Building 3",
+            "x": 60,
+            "y": 90
+        },
+        {
+            "node_id": "Library",
+            "name": "University Library",
+            "x": 30,
+            "y": 40
+        },
+        {
+            "node_id": "Admin",
+            "name": "Administration",
+            "x": 0,
+            "y": 90
+        }
+    ],
+    "edges": [
+        {
+            "source": "Gate",
+            "target": "B1",
+            "cost": 50,
+            "accessible": true
+        },
+        {
+            "source": "Gate",
+            "target": "B2",
+            "cost": 80,
+            "accessible": true
+        },
+        {
+            "source": "B1",
+            "target": "Library",
+            "cost": 40,
+            "accessible": true
+        },
+        {
+            "source": "Library",
+            "target": "B2",
+            "cost": 60,
+            "accessible": true
+        },
+        {
+            "source": "B1",
+            "target": "Admin",
+            "cost": 70,
+            "accessible": true
+        },
+        {
+            "source": "Library",
+            "target": "B3",
+            "cost": 70,
+            "accessible": true
+        },
+        {
+            "source": "Admin",
+            "target": "B3",
+            "cost": 90,
+            "accessible": true
+        },
+        {
+            "source": "B2",
+            "target": "B3",
+            "cost": 50,
+            "accessible": true
+        }
+    ]
+}

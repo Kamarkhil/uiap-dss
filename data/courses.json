@@ -1,1 +1,152 @@
-[]
+[
+    {
+        "course_id": "AI501",
+        "name": "AI Techniques",
+        "lecturer_id": "L01",
+        "enrollment": 30,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 2
+    },
+    {
+        "course_id": "AI502",
+        "name": "Machine Learning",
+        "lecturer_id": "L02",
+        "enrollment": 35,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 2
+    },
+    {
+        "course_id": "AI503",
+        "name": "Deep Learning",
+        "lecturer_id": "L03",
+        "enrollment": 30,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 2
+    },
+    {
+        "course_id": "AI504",
+        "name": "Data Mining",
+        "lecturer_id": "L04",
+        "enrollment": 25,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 2
+    },
+    {
+        "course_id": "AI505",
+        "name": "Natural Language Processing",
+        "lecturer_id": "L05",
+        "enrollment": 28,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 2
+    },
+    {
+        "course_id": "CS501",
+        "name": "Database Systems",
+        "lecturer_id": "L06",
+        "enrollment": 40,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "CS502",
+        "name": "Computer Networks",
+        "lecturer_id": "L07",
+        "enrollment": 35,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "CS503",
+        "name": "Software Engineering",
+        "lecturer_id": "L08",
+        "enrollment": 45,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "CS504",
+        "name": "Operating Systems",
+        "lecturer_id": "L09",
+        "enrollment": 30,
+        "required_equipment": [
+            "projector"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "CS505",
+        "name": "Research Methodology",
+        "lecturer_id": "L10",
+        "enrollment": 25,
+        "required_equipment": [
+            "whiteboard"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "LAB501",
+        "name": "Machine Learning Lab",
+        "lecturer_id": "L02",
+        "enrollment": 25,
+        "required_equipment": [
+            "computers"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "LAB502",
+        "name": "Deep Learning Lab",
+        "lecturer_id": "L03",
+        "enrollment": 30,
+        "required_equipment": [
+            "computers"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "LAB503",
+        "name": "Python Programming Lab",
+        "lecturer_id": "L01",
+        "enrollment": 20,
+        "required_equipment": [
+            "computers"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "LAB504",
+        "name": "Database Lab",
+        "lecturer_id": "L06",
+        "enrollment": 25,
+        "required_equipment": [
+            "computers"
+        ],
+        "sessions_per_week": 1
+    },
+    {
+        "course_id": "LAB505",
+        "name": "Networks Lab",
+        "lecturer_id": "L07",
+        "enrollment": 20,
+        "required_equipment": [
+            "computers"
+        ],
+        "sessions_per_week": 1
+    }
+]

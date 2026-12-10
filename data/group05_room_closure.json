@@ -1,0 +1,60 @@
+{
+  "description": "Offline Scenario B: R103 closes before AI501. Try R101, then use R102 if the reservation is denied.",
+  "initial_state": {
+    "course_id": "AI501",
+    "session_number": 1,
+    "room_id": "R103",
+    "slot_id": "MON_09",
+    "checked": false,
+    "reservation": "pending",
+    "class_can_proceed": false
+  },
+  "goal": {"class_can_proceed": true},
+  "feasible_options": {
+    "backup": {"course_id": "AI501", "session_number": 1, "room_id": "R102", "slot_id": "MON_09"},
+    "preferred": {"course_id": "AI501", "session_number": 1, "room_id": "R101", "slot_id": "MON_09"}
+  },
+  "ranked_option_ids": ["preferred", "backup"],
+  "actions": [
+    {
+      "id": "check_room",
+      "rule_queries": ["needs_alternative(AI501)"],
+      "preconditions": {"room_id": "R103", "checked": false},
+      "effects": {"checked": true}
+    },
+    {
+      "id": "reserve_backup",
+      "rule_queries": ["eligible_in_slot(R102, AI501, MON_09)"],
+      "option_id": "backup",
+      "preconditions": {"checked": true, "reservation": "denied"},
+      "effects": {"reservation": "R102"}
+    },
+    {
+      "id": "reserve_alternative",
+      "rule_queries": ["eligible_in_slot(R101, AI501, MON_09)"],
+      "option_id": "preferred",
+      "preconditions": {"checked": true, "reservation": "pending"},
+      "effects": {}
+    },
+    {
+      "id": "move_class_r101",
+      "rule_queries": ["eligible_in_slot(R101, AI501, MON_09)"],
+      "option_id": "preferred",
+      "preconditions": {"reservation": "R101", "class_can_proceed": false},
+      "effects": {"room_id": "R101", "class_can_proceed": true}
+    },
+    {
+      "id": "move_class_r102",
+      "rule_queries": ["eligible_in_slot(R102, AI501, MON_09)"],
+      "option_id": "backup",
+      "preconditions": {"reservation": "R102", "class_can_proceed": false},
+      "effects": {"room_id": "R102", "class_can_proceed": true}
+    }
+  ],
+  "possible_outcomes": {
+    "reserve_alternative": {
+      "approved": {"reservation": "R101"},
+      "denied": {"reservation": "denied"}
+    }
+  }
+}

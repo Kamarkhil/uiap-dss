@@ -1,1 +1,62 @@
-[]
+[
+    {
+        "rule_id": "RULE001",
+        "name": "Room capacity",
+        "description": "Room capacity must be at least course enrollment.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE002",
+        "name": "Equipment requirement",
+        "description": "The room must contain all required course equipment.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE003",
+        "name": "Room conflict",
+        "description": "A room cannot host two classes in the same timeslot.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE004",
+        "name": "Lecturer conflict",
+        "description": "A lecturer cannot teach two classes simultaneously.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE005",
+        "name": "Room availability",
+        "description": "Unavailable rooms must not be allocated.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE006",
+        "name": "Lecturer availability",
+        "description": "A class must use a timeslot available to its lecturer.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE007",
+        "name": "Accessibility",
+        "description": "Accessibility requirements must be satisfied.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE008",
+        "name": "Fixed assignments",
+        "description": "Fixed academic assignments must be preserved.",
+        "constraint_type": "hard"
+    },
+    {
+        "rule_id": "RULE009",
+        "name": "Room utilisation",
+        "description": "Prefer rooms with fewer unused seats.",
+        "constraint_type": "soft"
+    },
+    {
+        "rule_id": "RULE010",
+        "name": "Movement preference",
+        "description": "Prefer allocations with lower lecturer travel costs.",
+        "constraint_type": "soft"
+    }
+]

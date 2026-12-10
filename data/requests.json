@@ -1,1 +1,262 @@
-[]
+[
+    {
+        "request_id": "REQ001",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI501",
+            "session_number": 1,
+            "preferred_slot": "MON_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ002",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI501",
+            "session_number": 2,
+            "preferred_slot": "MON_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ003",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI502",
+            "session_number": 1,
+            "preferred_slot": "MON_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ004",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI502",
+            "session_number": 2,
+            "preferred_slot": "TUE_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ005",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI503",
+            "session_number": 1,
+            "preferred_slot": "THU_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ006",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI503",
+            "session_number": 2,
+            "preferred_slot": "THU_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ007",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI504",
+            "session_number": 1,
+            "preferred_slot": "WED_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ008",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI504",
+            "session_number": 2,
+            "preferred_slot": "THU_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ009",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI505",
+            "session_number": 1,
+            "preferred_slot": "MON_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ010",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "AI505",
+            "session_number": 2,
+            "preferred_slot": "THU_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ011",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "CS501",
+            "session_number": 1,
+            "preferred_slot": "THU_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ012",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "CS502",
+            "session_number": 1,
+            "preferred_slot": "MON_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ013",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "CS503",
+            "session_number": 1,
+            "preferred_slot": "WED_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ014",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "CS504",
+            "session_number": 1,
+            "preferred_slot": "TUE_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ015",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "CS505",
+            "session_number": 1,
+            "preferred_slot": "WED_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ016",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "LAB501",
+            "session_number": 1,
+            "preferred_slot": "WED_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ017",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "LAB502",
+            "session_number": 1,
+            "preferred_slot": "WED_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ018",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "LAB503",
+            "session_number": 1,
+            "preferred_slot": "MON_09"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ019",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "LAB504",
+            "session_number": 1,
+            "preferred_slot": "TUE_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    },
+    {
+        "request_id": "REQ020",
+        "task": "schedule_class",
+        "payload": {
+            "course_id": "LAB505",
+            "session_number": 1,
+            "preferred_slot": "TUE_11"
+        },
+        "context": {
+            "dataset_version": "1.0",
+            "simulation": true
+        }
+    }
+]

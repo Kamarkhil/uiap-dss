@@ -1,0 +1,17 @@
+{
+    "project": "UIAP-DSS",
+    "dataset_version": "1.0",
+    "random_seed": 42,
+    "synthetic": true,
+    "approval_status": "proposed",
+    "counts": {
+        "rooms": 12,
+        "courses": 15,
+        "lecturers": 10,
+        "requests": 20,
+        "timeslots": 8,
+        "campus_locations": 6,
+        "rules": 10,
+        "observations": 120
+    }
+}

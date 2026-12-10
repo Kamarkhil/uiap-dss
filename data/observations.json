@@ -1,1 +1,842 @@
-[]
+[
+    {
+        "observation_id": "OBS001",
+        "room_id": "R101",
+        "time_index": 1,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS002",
+        "room_id": "R101",
+        "time_index": 2,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS003",
+        "room_id": "R101",
+        "time_index": 3,
+        "observation": "ReportedBusy",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS004",
+        "room_id": "R101",
+        "time_index": 4,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS005",
+        "room_id": "R101",
+        "time_index": 5,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS006",
+        "room_id": "R101",
+        "time_index": 6,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS007",
+        "room_id": "R101",
+        "time_index": 7,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS008",
+        "room_id": "R101",
+        "time_index": 8,
+        "observation": "ReportedBusy",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS009",
+        "room_id": "R101",
+        "time_index": 9,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS010",
+        "room_id": "R101",
+        "time_index": 10,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS011",
+        "room_id": "R101",
+        "time_index": 11,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS012",
+        "room_id": "R101",
+        "time_index": 12,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS013",
+        "room_id": "R101",
+        "time_index": 13,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS014",
+        "room_id": "R101",
+        "time_index": 14,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS015",
+        "room_id": "R101",
+        "time_index": 15,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS016",
+        "room_id": "R101",
+        "time_index": 16,
+        "observation": "ReportedBusy",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS017",
+        "room_id": "R101",
+        "time_index": 17,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS018",
+        "room_id": "R101",
+        "time_index": 18,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS019",
+        "room_id": "R101",
+        "time_index": 19,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS020",
+        "room_id": "R101",
+        "time_index": 20,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS021",
+        "room_id": "R101",
+        "time_index": 21,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS022",
+        "room_id": "R101",
+        "time_index": 22,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS023",
+        "room_id": "R101",
+        "time_index": 23,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS024",
+        "room_id": "R101",
+        "time_index": 24,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS025",
+        "room_id": "R101",
+        "time_index": 25,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS026",
+        "room_id": "R101",
+        "time_index": 26,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS027",
+        "room_id": "R101",
+        "time_index": 27,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS028",
+        "room_id": "R101",
+        "time_index": 28,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS029",
+        "room_id": "R101",
+        "time_index": 29,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS030",
+        "room_id": "R101",
+        "time_index": 30,
+        "observation": "ReportedBusy",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS031",
+        "room_id": "R102",
+        "time_index": 1,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS032",
+        "room_id": "R102",
+        "time_index": 2,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS033",
+        "room_id": "R102",
+        "time_index": 3,
+        "observation": "ReportedBusy",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS034",
+        "room_id": "R102",
+        "time_index": 4,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS035",
+        "room_id": "R102",
+        "time_index": 5,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS036",
+        "room_id": "R102",
+        "time_index": 6,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS037",
+        "room_id": "R102",
+        "time_index": 7,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS038",
+        "room_id": "R102",
+        "time_index": 8,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS039",
+        "room_id": "R102",
+        "time_index": 9,
+        "observation": "ReportedFree",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS040",
+        "room_id": "R102",
+        "time_index": 10,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS041",
+        "room_id": "R102",
+        "time_index": 11,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS042",
+        "room_id": "R102",
+        "time_index": 12,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS043",
+        "room_id": "R102",
+        "time_index": 13,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS044",
+        "room_id": "R102",
+        "time_index": 14,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS045",
+        "room_id": "R102",
+        "time_index": 15,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS046",
+        "room_id": "R102",
+        "time_index": 16,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS047",
+        "room_id": "R102",
+        "time_index": 17,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS048",
+        "room_id": "R102",
+        "time_index": 18,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS049",
+        "room_id": "R102",
+        "time_index": 19,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS050",
+        "room_id": "R102",
+        "time_index": 20,
+        "observation": "ReportedFree",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS051",
+        "room_id": "R102",
+        "time_index": 21,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS052",
+        "room_id": "R102",
+        "time_index": 22,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS053",
+        "room_id": "R102",
+        "time_index": 23,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS054",
+        "room_id": "R102",
+        "time_index": 24,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS055",
+        "room_id": "R102",
+        "time_index": 25,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS056",
+        "room_id": "R102",
+        "time_index": 26,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS057",
+        "room_id": "R102",
+        "time_index": 27,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS058",
+        "room_id": "R102",
+        "time_index": 28,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS059",
+        "room_id": "R102",
+        "time_index": 29,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS060",
+        "room_id": "R102",
+        "time_index": 30,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS061",
+        "room_id": "LAB1",
+        "time_index": 1,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS062",
+        "room_id": "LAB1",
+        "time_index": 2,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS063",
+        "room_id": "LAB1",
+        "time_index": 3,
+        "observation": "FaultReported",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS064",
+        "room_id": "LAB1",
+        "time_index": 4,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS065",
+        "room_id": "LAB1",
+        "time_index": 5,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS066",
+        "room_id": "LAB1",
+        "time_index": 6,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS067",
+        "room_id": "LAB1",
+        "time_index": 7,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS068",
+        "room_id": "LAB1",
+        "time_index": 8,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS069",
+        "room_id": "LAB1",
+        "time_index": 9,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS070",
+        "room_id": "LAB1",
+        "time_index": 10,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS071",
+        "room_id": "LAB1",
+        "time_index": 11,
+        "observation": "FaultReported",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS072",
+        "room_id": "LAB1",
+        "time_index": 12,
+        "observation": "FaultReported",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS073",
+        "room_id": "LAB1",
+        "time_index": 13,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS074",
+        "room_id": "LAB1",
+        "time_index": 14,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS075",
+        "room_id": "LAB1",
+        "time_index": 15,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS076",
+        "room_id": "LAB1",
+        "time_index": 16,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS077",
+        "room_id": "LAB1",
+        "time_index": 17,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS078",
+        "room_id": "LAB1",
+        "time_index": 18,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS079",
+        "room_id": "LAB1",
+        "time_index": 19,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS080",
+        "room_id": "LAB1",
+        "time_index": 20,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS081",
+        "room_id": "LAB1",
+        "time_index": 21,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS082",
+        "room_id": "LAB1",
+        "time_index": 22,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS083",
+        "room_id": "LAB1",
+        "time_index": 23,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS084",
+        "room_id": "LAB1",
+        "time_index": 24,
+        "observation": "ReportedBusy",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS085",
+        "room_id": "LAB1",
+        "time_index": 25,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS086",
+        "room_id": "LAB1",
+        "time_index": 26,
+        "observation": "FaultReported",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS087",
+        "room_id": "LAB1",
+        "time_index": 27,
+        "observation": "ReportedBusy",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS088",
+        "room_id": "LAB1",
+        "time_index": 28,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS089",
+        "room_id": "LAB1",
+        "time_index": 29,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS090",
+        "room_id": "LAB1",
+        "time_index": 30,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS091",
+        "room_id": "LAB2",
+        "time_index": 1,
+        "observation": "ReportedFree",
+        "actual_state": "Unavailable"
+    },
+    {
+        "observation_id": "OBS092",
+        "room_id": "LAB2",
+        "time_index": 2,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS093",
+        "room_id": "LAB2",
+        "time_index": 3,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS094",
+        "room_id": "LAB2",
+        "time_index": 4,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS095",
+        "room_id": "LAB2",
+        "time_index": 5,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS096",
+        "room_id": "LAB2",
+        "time_index": 6,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS097",
+        "room_id": "LAB2",
+        "time_index": 7,
+        "observation": "ReportedBusy",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS098",
+        "room_id": "LAB2",
+        "time_index": 8,
+        "observation": "ReportedFree",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS099",
+        "room_id": "LAB2",
+        "time_index": 9,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS100",
+        "room_id": "LAB2",
+        "time_index": 10,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS101",
+        "room_id": "LAB2",
+        "time_index": 11,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS102",
+        "room_id": "LAB2",
+        "time_index": 12,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS103",
+        "room_id": "LAB2",
+        "time_index": 13,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS104",
+        "room_id": "LAB2",
+        "time_index": 14,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS105",
+        "room_id": "LAB2",
+        "time_index": 15,
+        "observation": "FaultReported",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS106",
+        "room_id": "LAB2",
+        "time_index": 16,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS107",
+        "room_id": "LAB2",
+        "time_index": 17,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS108",
+        "room_id": "LAB2",
+        "time_index": 18,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS109",
+        "room_id": "LAB2",
+        "time_index": 19,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS110",
+        "room_id": "LAB2",
+        "time_index": 20,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS111",
+        "room_id": "LAB2",
+        "time_index": 21,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS112",
+        "room_id": "LAB2",
+        "time_index": 22,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS113",
+        "room_id": "LAB2",
+        "time_index": 23,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS114",
+        "room_id": "LAB2",
+        "time_index": 24,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS115",
+        "room_id": "LAB2",
+        "time_index": 25,
+        "observation": "ReportedFree",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS116",
+        "room_id": "LAB2",
+        "time_index": 26,
+        "observation": "ReportedBusy",
+        "actual_state": "Occupied"
+    },
+    {
+        "observation_id": "OBS117",
+        "room_id": "LAB2",
+        "time_index": 27,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS118",
+        "room_id": "LAB2",
+        "time_index": 28,
+        "observation": "ReportedBusy",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS119",
+        "room_id": "LAB2",
+        "time_index": 29,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    },
+    {
+        "observation_id": "OBS120",
+        "room_id": "LAB2",
+        "time_index": 30,
+        "observation": "ReportedFree",
+        "actual_state": "Available"
+    }
+]
