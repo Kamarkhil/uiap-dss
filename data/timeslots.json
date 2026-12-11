@@ -1,0 +1,50 @@
+[
+    {
+        "slot_id": "MON_09",
+        "day": "Monday",
+        "start": "09:00",
+        "end": "10:30"
+    },
+    {
+        "slot_id": "MON_11",
+        "day": "Monday",
+        "start": "11:00",
+        "end": "12:30"
+    },
+    {
+        "slot_id": "TUE_09",
+        "day": "Tuesday",
+        "start": "09:00",
+        "end": "10:30"
+    },
+    {
+        "slot_id": "TUE_11",
+        "day": "Tuesday",
+        "start": "11:00",
+        "end": "12:30"
+    },
+    {
+        "slot_id": "WED_09",
+        "day": "Wednesday",
+        "start": "09:00",
+        "end": "10:30"
+    },
+    {
+        "slot_id": "WED_11",
+        "day": "Wednesday",
+        "start": "11:00",
+        "end": "12:30"
+    },
+    {
+        "slot_id": "THU_09",
+        "day": "Thursday",
+        "start": "09:00",
+        "end": "10:30"
+    },
+    {
+        "slot_id": "THU_11",
+        "day": "Thursday",
+        "start": "11:00",
+        "end": "12:30"
+    }
+]

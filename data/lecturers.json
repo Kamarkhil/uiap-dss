@@ -1,1 +1,132 @@
-[]
+[
+    {
+        "lecturer_id": "L01",
+        "name": "Lecturer 01",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "TUE_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L02",
+        "name": "Lecturer 02",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "THU_09",
+            "THU_11",
+            "TUE_09",
+            "WED_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L03",
+        "name": "Lecturer 03",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "WED_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L04",
+        "name": "Lecturer 04",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "TUE_11",
+            "WED_09"
+        ]
+    },
+    {
+        "lecturer_id": "L05",
+        "name": "Lecturer 05",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_11",
+            "TUE_09",
+            "WED_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L06",
+        "name": "Lecturer 06",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "TUE_09",
+            "TUE_11",
+            "WED_09"
+        ]
+    },
+    {
+        "lecturer_id": "L07",
+        "name": "Lecturer 07",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "TUE_09",
+            "TUE_11"
+        ]
+    },
+    {
+        "lecturer_id": "L08",
+        "name": "Lecturer 08",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "TUE_11",
+            "WED_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L09",
+        "name": "Lecturer 09",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_11",
+            "THU_09",
+            "TUE_09",
+            "TUE_11",
+            "WED_09",
+            "WED_11"
+        ]
+    },
+    {
+        "lecturer_id": "L10",
+        "name": "Lecturer 10",
+        "department": "Computer Science",
+        "available_slots": [
+            "MON_09",
+            "MON_11",
+            "THU_09",
+            "THU_11",
+            "TUE_11",
+            "WED_11"
+        ]
+    }
+]

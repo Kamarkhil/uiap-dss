@@ -1,1 +1,132 @@
-[]
+[
+    {
+        "room_id": "R101",
+        "building": "B1",
+        "capacity": 40,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R102",
+        "building": "B1",
+        "capacity": 30,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R103",
+        "building": "B1",
+        "capacity": 60,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R104",
+        "building": "B1",
+        "capacity": 25,
+        "equipment": [
+            "whiteboard"
+        ],
+        "accessible": false,
+        "status": "available"
+    },
+    {
+        "room_id": "R201",
+        "building": "B2",
+        "capacity": 45,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R202",
+        "building": "B2",
+        "capacity": 35,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "LAB1",
+        "building": "B2",
+        "capacity": 25,
+        "equipment": [
+            "computers",
+            "projector"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "LAB2",
+        "building": "B2",
+        "capacity": 35,
+        "equipment": [
+            "computers",
+            "projector"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R301",
+        "building": "B3",
+        "capacity": 50,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R302",
+        "building": "B3",
+        "capacity": 30,
+        "equipment": [
+            "projector",
+            "whiteboard"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "LAB3",
+        "building": "B3",
+        "capacity": 30,
+        "equipment": [
+            "computers",
+            "projector"
+        ],
+        "accessible": true,
+        "status": "available"
+    },
+    {
+        "room_id": "R303",
+        "building": "B3",
+        "capacity": 20,
+        "equipment": [
+            "whiteboard"
+        ],
+        "accessible": false,
+        "status": "unavailable"
+    }
+]
