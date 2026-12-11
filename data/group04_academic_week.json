@@ -1,0 +1,50 @@
+{
+  "request_id": "GROUP04-ACADEMIC-WEEK",
+  "task": "schedule_class",
+  "payload": {
+    "courses": [
+      {"course_id": "CS101", "name": "Introduction to Computer Science", "lecturer_id": "L01", "enrollment": 61, "required_equipment": ["projector"], "sessions_per_week": 2},
+      {"course_id": "AI501", "name": "AI Techniques", "lecturer_id": "L02", "enrollment": 36, "required_equipment": ["projector"], "sessions_per_week": 2},
+      {"course_id": "AI501L", "name": "AI Techniques Lab", "lecturer_id": "L02", "enrollment": 26, "required_equipment": ["computers", "python"], "sessions_per_week": 1},
+      {"course_id": "AI510", "name": "Machine Learning", "lecturer_id": "L07", "enrollment": 40, "required_equipment": ["projector"], "sessions_per_week": 2, "curriculum_ids": ["AI-SPECIALIZATION"]},
+      {"course_id": "AI510L", "name": "Machine Learning Lab", "lecturer_id": "L07", "enrollment": 28, "required_equipment": ["computers", "python", "scikit-learn"], "sessions_per_week": 1, "curriculum_ids": ["AI-SPECIALIZATION"]},
+      {"course_id": "AI520", "name": "Deep Learning", "lecturer_id": "L08", "enrollment": 32, "required_equipment": ["projector"], "sessions_per_week": 2, "curriculum_ids": ["AI-SPECIALIZATION"]},
+      {"course_id": "AI520L", "name": "Deep Learning Lab", "lecturer_id": "L08", "enrollment": 22, "required_equipment": ["computers", "python", "pytorch", "gpu"], "sessions_per_week": 1, "curriculum_ids": ["AI-SPECIALIZATION"]},
+      {"course_id": "CS220", "name": "Database Systems", "lecturer_id": "L03", "enrollment": 42, "required_equipment": ["projector"], "sessions_per_week": 2},
+      {"course_id": "CS220L", "name": "Database Systems Lab", "lecturer_id": "L03", "enrollment": 24, "required_equipment": ["computers", "postgresql"], "sessions_per_week": 1},
+      {"course_id": "CS310", "name": "Computer Networks", "lecturer_id": "L04", "enrollment": 39, "required_equipment": ["projector"], "sessions_per_week": 2},
+      {"course_id": "CS310L", "name": "Computer Networks Lab", "lecturer_id": "L04", "enrollment": 22, "required_equipment": ["computers", "networking_kits"], "sessions_per_week": 1},
+      {"course_id": "MTH201", "name": "Discrete Mathematics", "lecturer_id": "L05", "enrollment": 45, "required_equipment": ["whiteboard"], "sessions_per_week": 2},
+      {"course_id": "CS490", "name": "Capstone Proposal Seminar", "lecturer_id": "L06", "enrollment": 18, "required_equipment": ["projector", "video_conferencing"], "sessions_per_week": 1}
+    ],
+    "rooms": [
+      {"room_id": "HALL-A", "name": "Main Lecture Hall", "capacity": 72, "equipment": ["projector", "whiteboard"]},
+      {"room_id": "R201", "name": "Computing Lecture Room", "capacity": 48, "equipment": ["projector", "whiteboard"]},
+      {"room_id": "SEM-1", "name": "Capstone Seminar Room", "capacity": 24, "equipment": ["projector", "whiteboard", "video_conferencing"]},
+      {"room_id": "LAB-P", "name": "Programming and Database Lab", "capacity": 30, "equipment": ["computers", "python", "postgresql", "scikit-learn", "projector"], "available_slots": ["SUN_0900", "SUN_1030", "MON_0900", "MON_1030", "TUE_1030", "WED_0900"]},
+      {"room_id": "LAB-GPU", "name": "GPU Computing Lab", "capacity": 24, "equipment": ["computers", "python", "pytorch", "gpu"], "available_slots": ["TUE_1030", "WED_0900"]},
+      {"room_id": "LAB-N", "name": "Networking Lab", "capacity": 24, "equipment": ["computers", "networking_kits", "projector"], "available_slots": ["MON_1030", "TUE_0900", "TUE_1030", "WED_0900"]}
+    ],
+    "lecturers": [
+      {"lecturer_id": "L01", "role": "Introductory computing lecturer", "available_slots": ["SAT_0900", "MON_0900", "WED_0900"]},
+      {"lecturer_id": "L02", "role": "Artificial intelligence lecturer", "available_slots": ["SAT_1030", "SUN_0900", "MON_1030", "TUE_1030"]},
+      {"lecturer_id": "L03", "role": "Database systems lecturer", "available_slots": ["SUN_0900", "SUN_1030", "MON_0900", "WED_0900"]},
+      {"lecturer_id": "L04", "role": "Computer networks lecturer", "available_slots": ["SAT_1030", "MON_1030", "TUE_0900", "TUE_1030"]},
+      {"lecturer_id": "L05", "role": "Discrete mathematics lecturer", "available_slots": ["SAT_0900", "SUN_1030", "TUE_0900", "WED_1030"]},
+      {"lecturer_id": "L06", "role": "Capstone coordinator", "available_slots": ["WED_0900", "WED_1030"]},
+      {"lecturer_id": "L07", "role": "Machine learning lecturer", "available_slots": ["SAT_0900", "SUN_1030", "MON_0900", "TUE_1030"]},
+      {"lecturer_id": "L08", "role": "Deep learning lecturer", "available_slots": ["SAT_1030", "MON_1030", "TUE_1030", "WED_0900"]}
+    ],
+    "slots": [
+      "SAT_0900", "SAT_1030", "SUN_0900", "SUN_1030", "MON_0900",
+      "MON_1030", "TUE_0900", "TUE_1030", "WED_0900", "WED_1030"
+    ],
+    "fixed_assignments": [
+      {"course_id": "CS101", "session_number": 1, "room_id": "HALL-A", "slot_id": "SAT_0900"},
+      {"course_id": "CS490", "slot_id": "WED_1030"}
+    ],
+    "ineligible_room_pairs": [
+      {"course_id": "AI501", "room_id": "HALL-A", "reason": "Department policy reserves the lecture hall for classes above 50 students."}
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+
 """
 Group 1 - Intelligent Agent Controller.
 
@@ -25,7 +26,6 @@ def run(input_data: dict) -> dict:
     start_time = perf_counter()
 
     # Safely retrieve the request identifier.
-
     request_id = None
 
     if isinstance(input_data, dict):
@@ -36,11 +36,9 @@ def run(input_data: dict) -> dict:
             isinstance(candidate, str)
             and candidate.strip()
         ):
-
             request_id = candidate
 
     # Validate the communication wrapper.
-
     errors = validate_request(input_data)
 
     if errors:
@@ -51,9 +49,14 @@ def run(input_data: dict) -> dict:
             error="; ".join(errors)
         )
 
-    # The actual task registry and dispatcher
-    # will be implemented in later phases.
+    # Dispatch the schedule_class task.
+    if input_data.get("task") == "schedule_class":
 
+        from modules.group04_scheduler import run as schedule_class
+
+        return schedule_class(input_data)
+
+    # Calculate controller runtime.
     runtime_ms = (
         perf_counter() - start_time
     ) * 1000

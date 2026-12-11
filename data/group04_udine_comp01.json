@@ -1,0 +1,512 @@
+{
+  "request_id": "GROUP04-UDINE-COMP01-SUBSET",
+  "task": "schedule_class",
+  "context": {
+    "institution": "University of Udine",
+    "benchmark": "ITC-2007 comp01 (Fis0506-1)",
+    "source": "https://github.com/iolab-uniud/cb-ctt/blob/main/instances/comp/comp01.ectt",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "excluded_course_ids": [
+      "c0002",
+      "c0004",
+      "c0015",
+      "c0016",
+      "c0025",
+      "c0033"
+    ]
+  },
+  "payload": {
+    "courses": [
+      {
+        "course_id": "c0001",
+        "lecturer_id": "t000",
+        "enrollment": 130,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q000",
+          "q002"
+        ],
+        "available_slots": [
+          "D1_P1",
+          "D1_P2",
+          "D1_P3",
+          "D1_P4",
+          "D1_P5",
+          "D1_P6",
+          "D2_P1",
+          "D2_P2",
+          "D2_P3",
+          "D2_P4",
+          "D2_P5",
+          "D2_P6",
+          "D3_P1",
+          "D3_P2",
+          "D3_P3",
+          "D3_P4",
+          "D3_P5",
+          "D3_P6",
+          "D4_P1",
+          "D4_P2",
+          "D4_P3",
+          "D4_P4",
+          "D4_P5",
+          "D4_P6"
+        ]
+      },
+      {
+        "course_id": "c0005",
+        "lecturer_id": "t003",
+        "enrollment": 75,
+        "sessions_per_week": 3,
+        "curriculum_ids": [
+          "q000"
+        ]
+      },
+      {
+        "course_id": "c0014",
+        "lecturer_id": "t004",
+        "enrollment": 65,
+        "sessions_per_week": 1,
+        "curriculum_ids": [
+          "q001"
+        ]
+      },
+      {
+        "course_id": "c0017",
+        "lecturer_id": "t007",
+        "enrollment": 65,
+        "sessions_per_week": 2,
+        "curriculum_ids": [
+          "q001"
+        ]
+      },
+      {
+        "course_id": "c0024",
+        "lecturer_id": "t008",
+        "enrollment": 55,
+        "sessions_per_week": 4,
+        "curriculum_ids": [
+          "q002"
+        ],
+        "available_slots": [
+          "D1_P1",
+          "D1_P2",
+          "D1_P3",
+          "D1_P4",
+          "D1_P5",
+          "D1_P6",
+          "D2_P1",
+          "D2_P2",
+          "D2_P3",
+          "D2_P4",
+          "D2_P5",
+          "D2_P6",
+          "D3_P1",
+          "D3_P2",
+          "D3_P3",
+          "D3_P4",
+          "D3_P5",
+          "D3_P6",
+          "D5_P1",
+          "D5_P2",
+          "D5_P3",
+          "D5_P4",
+          "D5_P5",
+          "D5_P6"
+        ]
+      },
+      {
+        "course_id": "c0078",
+        "lecturer_id": "t010",
+        "enrollment": 55,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q002"
+        ]
+      },
+      {
+        "course_id": "c0030",
+        "lecturer_id": "t011",
+        "enrollment": 20,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q003"
+        ]
+      },
+      {
+        "course_id": "c0031",
+        "lecturer_id": "t012",
+        "enrollment": 11,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q004"
+        ]
+      },
+      {
+        "course_id": "c0032",
+        "lecturer_id": "t013",
+        "enrollment": 31,
+        "sessions_per_week": 1,
+        "curriculum_ids": [
+          "q003",
+          "q004"
+        ]
+      },
+      {
+        "course_id": "c0057",
+        "lecturer_id": "t015",
+        "enrollment": 2,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q006"
+        ]
+      },
+      {
+        "course_id": "c0058",
+        "lecturer_id": "t016",
+        "enrollment": 2,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q010"
+        ]
+      },
+      {
+        "course_id": "c0059",
+        "lecturer_id": "t017",
+        "enrollment": 7,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q006",
+          "q008"
+        ]
+      },
+      {
+        "course_id": "c0061",
+        "lecturer_id": "t018",
+        "enrollment": 6,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q007"
+        ]
+      },
+      {
+        "course_id": "c0062",
+        "lecturer_id": "t019",
+        "enrollment": 10,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q007",
+          "q013"
+        ]
+      },
+      {
+        "course_id": "c0063",
+        "lecturer_id": "t020",
+        "enrollment": 8,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q009",
+          "q010"
+        ]
+      },
+      {
+        "course_id": "c0064",
+        "lecturer_id": "t020",
+        "enrollment": 6,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q009"
+        ]
+      },
+      {
+        "course_id": "c0065",
+        "lecturer_id": "t021",
+        "enrollment": 5,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q008"
+        ]
+      },
+      {
+        "course_id": "c0066",
+        "lecturer_id": "t008",
+        "enrollment": 14,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q005",
+          "q009",
+          "q013"
+        ]
+      },
+      {
+        "course_id": "c0067",
+        "lecturer_id": "t022",
+        "enrollment": 7,
+        "sessions_per_week": 5,
+        "curriculum_ids": [
+          "q011"
+        ]
+      },
+      {
+        "course_id": "c0068",
+        "lecturer_id": "t023",
+        "enrollment": 9,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q010",
+          "q011"
+        ]
+      },
+      {
+        "course_id": "c0069",
+        "lecturer_id": "t007",
+        "enrollment": 7,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q011"
+        ]
+      },
+      {
+        "course_id": "c0070",
+        "lecturer_id": "t002",
+        "enrollment": 4,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q005"
+        ]
+      },
+      {
+        "course_id": "c0071",
+        "lecturer_id": "t001",
+        "enrollment": 10,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q009",
+          "q013"
+        ],
+        "available_slots": [
+          "D1_P4",
+          "D1_P5",
+          "D1_P6",
+          "D2_P4",
+          "D2_P5",
+          "D2_P6",
+          "D3_P4",
+          "D3_P5",
+          "D3_P6",
+          "D4_P4",
+          "D4_P5",
+          "D4_P6",
+          "D5_P4",
+          "D5_P5",
+          "D5_P6"
+        ]
+      },
+      {
+        "course_id": "c0072",
+        "lecturer_id": "t003",
+        "enrollment": 9,
+        "sessions_per_week": 6,
+        "curriculum_ids": [
+          "q005",
+          "q008"
+        ]
+      }
+    ],
+    "rooms": [
+      {
+        "room_id": "rB",
+        "capacity": 200
+      },
+      {
+        "room_id": "rC",
+        "capacity": 100
+      },
+      {
+        "room_id": "rE",
+        "capacity": 9
+      },
+      {
+        "room_id": "rF",
+        "capacity": 30
+      },
+      {
+        "room_id": "rG",
+        "capacity": 20
+      },
+      {
+        "room_id": "rS",
+        "capacity": 30
+      }
+    ],
+    "lecturers": [
+      {
+        "lecturer_id": "t000"
+      },
+      {
+        "lecturer_id": "t003"
+      },
+      {
+        "lecturer_id": "t004"
+      },
+      {
+        "lecturer_id": "t007"
+      },
+      {
+        "lecturer_id": "t008"
+      },
+      {
+        "lecturer_id": "t010"
+      },
+      {
+        "lecturer_id": "t011"
+      },
+      {
+        "lecturer_id": "t012"
+      },
+      {
+        "lecturer_id": "t013"
+      },
+      {
+        "lecturer_id": "t015"
+      },
+      {
+        "lecturer_id": "t016"
+      },
+      {
+        "lecturer_id": "t017"
+      },
+      {
+        "lecturer_id": "t018"
+      },
+      {
+        "lecturer_id": "t019"
+      },
+      {
+        "lecturer_id": "t020"
+      },
+      {
+        "lecturer_id": "t021"
+      },
+      {
+        "lecturer_id": "t022"
+      },
+      {
+        "lecturer_id": "t023"
+      },
+      {
+        "lecturer_id": "t002"
+      },
+      {
+        "lecturer_id": "t001"
+      }
+    ],
+    "slots": [
+      "D1_P1",
+      "D1_P2",
+      "D1_P3",
+      "D1_P4",
+      "D1_P5",
+      "D1_P6",
+      "D2_P1",
+      "D2_P2",
+      "D2_P3",
+      "D2_P4",
+      "D2_P5",
+      "D2_P6",
+      "D3_P1",
+      "D3_P2",
+      "D3_P3",
+      "D3_P4",
+      "D3_P5",
+      "D3_P6",
+      "D4_P1",
+      "D4_P2",
+      "D4_P3",
+      "D4_P4",
+      "D4_P5",
+      "D4_P6",
+      "D5_P1",
+      "D5_P2",
+      "D5_P3",
+      "D5_P4",
+      "D5_P5",
+      "D5_P6"
+    ],
+    "fixed_assignments": [],
+    "ineligible_room_pairs": [
+      {
+        "course_id": "c0014",
+        "room_id": "rG"
+      },
+      {
+        "course_id": "c0017",
+        "room_id": "rB"
+      },
+      {
+        "course_id": "c0024",
+        "room_id": "rS"
+      },
+      {
+        "course_id": "c0031",
+        "room_id": "rS"
+      },
+      {
+        "course_id": "c0057",
+        "room_id": "rS"
+      },
+      {
+        "course_id": "c0058",
+        "room_id": "rS"
+      },
+      {
+        "course_id": "c0059",
+        "room_id": "rE"
+      },
+      {
+        "course_id": "c0061",
+        "room_id": "rE"
+      },
+      {
+        "course_id": "c0061",
+        "room_id": "rG"
+      },
+      {
+        "course_id": "c0063",
+        "room_id": "rB"
+      },
+      {
+        "course_id": "c0064",
+        "room_id": "rG"
+      },
+      {
+        "course_id": "c0066",
+        "room_id": "rE"
+      },
+      {
+        "course_id": "c0067",
+        "room_id": "rF"
+      },
+      {
+        "course_id": "c0068",
+        "room_id": "rG"
+      },
+      {
+        "course_id": "c0068",
+        "room_id": "rS"
+      },
+      {
+        "course_id": "c0069",
+        "room_id": "rF"
+      },
+      {
+        "course_id": "c0069",
+        "room_id": "rG"
+      },
+      {
+        "course_id": "c0071",
+        "room_id": "rB"
+      }
+    ]
+  }
+}
