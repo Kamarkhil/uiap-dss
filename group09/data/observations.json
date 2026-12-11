@@ -1,0 +1,1442 @@
+[
+  {
+    "room_id": "R101",
+    "slot_index": 0,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 1,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 2,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 3,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 4,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 5,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 6,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 7,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 8,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 9,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 10,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 11,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 12,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 13,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 14,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 15,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 16,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 17,
+    "observation": "FaultReported",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 18,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 19,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 20,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 21,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 22,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 23,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 24,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 25,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 26,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 27,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 28,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 29,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 30,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 31,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 32,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 33,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 34,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 35,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 36,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 37,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 38,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 39,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 40,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 41,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 42,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 43,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 44,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 45,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 46,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 47,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 48,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 49,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 50,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 51,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 52,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 53,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 54,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 55,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 56,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 57,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 58,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 59,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 60,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 61,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 62,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 63,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 64,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 65,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 66,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 67,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 68,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 69,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 70,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 71,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 72,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 73,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 74,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 75,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 76,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 77,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 78,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 79,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 80,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 81,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 82,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 83,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 84,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 85,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 86,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 87,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 88,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 89,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 90,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 91,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 92,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 93,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 94,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 95,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 96,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 97,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 98,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 99,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 100,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 101,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 102,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 103,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 104,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 105,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 106,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 107,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 108,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 109,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 110,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 111,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 112,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 113,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 114,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 115,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 116,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 117,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 118,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 119,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 120,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 121,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 122,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 123,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 124,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 125,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 126,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 127,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 128,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 129,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 130,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 131,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 132,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 133,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 134,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 135,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 136,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 137,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 138,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 139,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 140,
+    "observation": "ReportedFree",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 141,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 142,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 143,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 144,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 145,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 146,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 147,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 148,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 149,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 150,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 151,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 152,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 153,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 154,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 155,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 156,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 157,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 158,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 159,
+    "observation": "FaultReported",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 160,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 161,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 162,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 163,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 164,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 165,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 166,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 167,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 168,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 169,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 170,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 171,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 172,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 173,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 174,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 175,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 176,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 177,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 178,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 179,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 180,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 181,
+    "observation": "FaultReported",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 182,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 183,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 184,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 185,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 186,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 187,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 188,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 189,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 190,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 191,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 192,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 193,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 194,
+    "observation": "ReportedBusy",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 195,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 196,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 197,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 198,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 199,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 200,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 201,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 202,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 203,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 204,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 205,
+    "observation": "FaultReported",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 206,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 207,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 208,
+    "observation": "FaultReported",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 209,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 210,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 211,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 212,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 213,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 214,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 215,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 216,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 217,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 218,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 219,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 220,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 221,
+    "observation": "ReportedFree",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 222,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 223,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 224,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 225,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 226,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 227,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 228,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 229,
+    "observation": "ReportedBusy",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 230,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 231,
+    "observation": "FaultReported",
+    "true_state": "Unavailable"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 232,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 233,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 234,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 235,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 236,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 237,
+    "observation": "ReportedFree",
+    "true_state": "Available"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 238,
+    "observation": "FaultReported",
+    "true_state": "Occupied"
+  },
+  {
+    "room_id": "R101",
+    "slot_index": 239,
+    "observation": "ReportedBusy",
+    "true_state": "Occupied"
+  }
+]
