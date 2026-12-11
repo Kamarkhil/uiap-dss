@@ -1,0 +1,2 @@
+seed,courses,rooms,lecturers,timeslots,sessions,capacity_cost,preference_cost,movement_cost,objective_cost,room_utilization_pct,hard_constraint_violations,session_coverage_errors,validation
+42,15,12,10,8,20,0.202123,0.2,0.0,0.161062,79.79,0,0,PASS

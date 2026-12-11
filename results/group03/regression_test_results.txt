@@ -1,0 +1,55 @@
+GROUP 3 - REGRESSION TEST SUMMARY
+============================================================
+
+Project: UIAP-DSS
+Module: group03_optimizer
+Python version: 3.13.0
+Pytest version: 9.2.0
+
+UPDATED SIMULATED ANNEALING CONFIGURATION
+------------------------------------------------------------
+Initial temperature: 0.05
+Cooling rate: 0.005
+Maximum iterations: 1000
+Default seed: 42
+
+TEST RESULTS
+------------------------------------------------------------
+Contract validation: 33/33 PASSED
+Dataset validation: 16/16 PASSED
+Group 1 controller: 1/1 PASSED
+Group 3 optimizer: 12/12 PASSED
+
+Total tests: 62
+Passed: 62
+Failed: 0
+Success rate: 100%
+Execution time: 2.60 seconds
+
+MANDATORY GROUP 3 TESTS
+------------------------------------------------------------
+T1 - Inefficient timetable: PASS
+T2 - Already optimized timetable: PASS
+T3 - Invalid room swap: PASS
+T4 - Random seed reproducibility: PASS
+T5 - Mock Group 4 compatibility: PASS
+
+ADDITIONAL TESTS
+------------------------------------------------------------
+Invalid input: PASS
+Infeasible timetable: PASS
+Fixed assignment preservation: PASS
+Algorithm comparison: PASS
+
+LIMITATIONS
+------------------------------------------------------------
+Actual Group 4 integration remains pending.
+Experimental building preferences are synthetic.
+Experiments use one starting timetable with seed 42.
+Original measurements are stored at reported precision.
+
+This file is a summary of the recorded test output,
+not the complete original pytest log.
+
+FINAL REGRESSION TEST STATUS: PASS
+============================================================
