@@ -1,0 +1,12 @@
+{
+  "request_id": "G8-DEMO-001",
+  "task": "estimate_availability",
+  "context": {"dataset_version": "1.0", "simulation": true},
+  "payload": {
+    "room_id": "R101",
+    "evidence": {"maintenance_reported": true},
+    "method": "both",
+    "num_samples": 20000,
+    "seed": 42
+  }
+}
