@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+cachedir: .pytest_cache
+rootdir: E:\UMRA_CAR_SELLING\UIAP-DSS-Group09
+collecting ... collected 13 items
+
+tests/test_group09.py::test_t1_filter_agrees_with_exact_enumeration PASSED [  7%]
+tests/test_group09.py::test_t2_empty_history_uses_prior PASSED           [ 15%]
+tests/test_group09.py::test_t3_fault_evidence_raises_unavailability PASSED [ 23%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[None] PASSED [ 30%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[matrix1] PASSED [ 38%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[matrix2] PASSED [ 46%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[matrix3] PASSED [ 53%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[matrix4] PASSED [ 61%]
+tests/test_group09.py::test_t4_invalid_transition_matrix_is_rejected[matrix5] PASSED [ 69%]
+tests/test_group09.py::test_t5_group10_reads_forecast_from_shared_envelope PASSED [ 76%]
+tests/test_group09.py::test_unknown_observation_is_rejected PASSED       [ 84%]
+tests/test_group09.py::test_long_sequence_stays_normalized PASSED        [ 92%]
+tests/test_group09.py::test_dataset_and_evaluation_are_reproducible PASSED [100%]
+
+============================= 13 passed in 0.21s ==============================
