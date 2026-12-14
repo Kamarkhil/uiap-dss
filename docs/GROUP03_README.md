@@ -77,8 +77,9 @@ flowchart TD
     N --> O[UIAP-DSS Controller]
 ```
 
-The Group 4 connection represents the intended integration
-architecture. Actual Group 4 integration testing is pending.
+The Group 3 experiment sends the shared week through the controller to
+Group 4. It passes the resulting assignments directly to the Group 3
+optimizer and checks both timetables with both groups' validators.
 
 ---
 
@@ -540,10 +541,17 @@ replace `py` with `python` or `python3`.
 
 Execute the following commands from the repository root.
 
-### 13.1 Baseline Experiment
+### 13.1 Schedule and optimize the shared week
 
 ```powershell
 py -m scripts.group03_experiment
+```
+
+The table shows each session's original and optimized room. To inspect
+the complete Group 3 request and response, run the JSON version.
+
+```powershell
+py -m scripts.group03_experiment --json
 ```
 
 ### 13.2 Export Recorded Experimental Results
@@ -582,33 +590,12 @@ using the shared dataset and compares both algorithms.
 ```python
 from shared.loader import load_environment
 
-from scripts.group03_experiment import (
-    generate_feasible_timetable,
-    build_experimental_preferences
-)
-
-from modules.group03_optimizer import (
-    compare_algorithms
-)
+from scripts.group03_experiment import generate_feasible_timetable, optimize_timetable
 
 environment = load_environment()
-
-assignments = generate_feasible_timetable(
-    environment,
-    seed=42
-)
-
-preferences = build_experimental_preferences(
-    environment
-)
-
-result = compare_algorithms(
-    assignments=assignments,
-    environment=environment,
-    preferences=preferences,
-    seed=42,
-    max_iterations=1000
-)
+assignments = generate_feasible_timetable(environment)
+request, response = optimize_timetable(environment, assignments, seed=42)
+result = response["result"]
 
 print("Best algorithm:", result["best_algorithm"])
 print("Initial cost:", result["initial_cost"])
@@ -700,14 +687,20 @@ optimization statistics.
 
 ### 15.3 Group 4 Integration Status
 
-The Group 3 module is designed to receive feasible
-timetables from Group 4.
+The script uses the shared courses, lecturers, rooms and timeslots.
+It builds a `schedule_class` request with the standard version and
+simulation context. Group 4 uses MRV and forward checking. An infeasible
+schedule stops the experiment before optimization.
 
-The shared request and response contracts have
-been tested using simulated integration inputs.
+Group 3 groups preferred slots by course and keeps each session's
+timeslot. It changes only room assignments. The experiment checks session
+coverage, Group 4 constraints and Group 3 feasibility before reporting
+a result. The shared week has no fixed assignments. The Udine benchmark
+uses different identifiers and cannot be passed to this shared-data workflow.
 
-Actual end-to-end integration with the completed
-Group 4 scheduling module remains pending.
+With dataset 1.0 and seed 42, all 20 sessions across 15 courses passed
+both validators. Simulated annealing reduced the objective from 0.475806
+to 0.238333 (49.91%). This run uses the shared slot preferences only.
 
 ---
 
@@ -740,12 +733,18 @@ py -m pytest -v --basetemp "$env:TEMP\uiap-dss-pytest-$([guid]::NewGuid())"
 | T2 | Already optimal solution remains valid | PASS |
 | T3 | Invalid neighboring assignments are rejected | PASS |
 | T4 | Fixed random seed supports reproducibility | PASS |
-| T5 | Simulated Group 4 interface integration | PASS |
+| T5 | Group 4 scheduler to Group 3 optimizer | PASS |
 
 Additional tests cover invalid input, infeasible
-assignments, fixed assignments, and algorithm comparison.
+assignments, fixed assignments, algorithm comparison, full-week session
+coverage and a Group 4 no-solution case.
 
-### 16.4 Regression Testing Results
+### 16.4 Historical regression results
+
+The figures below and the experiments in sections 17 to 22 predate the
+scheduler integration. They used the temporary generator and synthetic
+building preferences from commit `01b4a80`. The Group 3 suite now has
+14 passing tests.
 
 | Test category | Passed |
 |---|---:|
@@ -957,7 +956,7 @@ when interpreting the experimental findings:
 8. Selected SA parameters are not guaranteed to be
    globally optimal.
 9. Execution time depends on hardware and software.
-10. Actual Group 4 integration remains pending.
+10. The integration run covers only the shared university dataset.
 11. Individual room utilization measurements for
     Hill Climbing and Original SA were not included
     in the multiple-seed CSV export.
@@ -979,7 +978,7 @@ Potential future improvements include:
 - Cached campus shortest-path calculations.
 - Stronger input and preference validation.
 - Deterministic algorithm comparison tie-breaking.
-- Complete Group 4 integration testing.
+- Test additional Group 4 datasets with matching optimizer environments.
 - Additional experimental reproducibility scripts.
 - Interactive academic planning dashboards.
 
@@ -1093,7 +1092,7 @@ best-solution tracking, and shared UIAP-DSS contracts.
 | Performance visualization | Completed |
 | README documentation | Under review |
 | Final technical report | Pending |
-| Actual Group 4 integration | Pending |
+| Group 4 integration | Verified on the shared week |
 | Final GitHub submission | Pending |
 
 ---

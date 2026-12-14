@@ -14,6 +14,12 @@ from shared.loader import load_environment
 from shared.contracts import build_request
 from shared.contract_validation import validate_response
 
+from scripts.group03_experiment import (
+    check_timetable,
+    generate_feasible_timetable,
+    optimize_timetable,
+)
+
 from modules.group03_optimizer import (
     hill_climbing,
     simulated_annealing,
@@ -222,57 +228,53 @@ def test_t4_reproducibility(
 
 
 # ==========================================
-# T5 - Mock Group 4 Compatibility
+# T5 - Group 4 scheduler integration
 # ==========================================
 
-def test_t5_mock_group04_compatibility(
-    environment,
-    inefficient_assignments,
-    preferences
-):
-    """
-    Uses a mock feasible timetable representing
-    the expected Group 4 assignment structure.
+def test_t5_group04_to_group03(environment):
+    # Exercise the full optimizer on one real course to keep the unit suite fast.
+    environment["courses"] = [
+        c for c in environment["courses"] if c["course_id"] == "AI501"
+    ]
+    environment["requests"] = [
+        r for r in environment["requests"] if r["payload"]["course_id"] == "AI501"
+    ]
+    assignments = generate_feasible_timetable(environment)
+    original = deepcopy(assignments)
+    request, response = optimize_timetable(environment, assignments)
 
-    Actual Group 4 integration remains pending.
-    """
-
-    mock_group04_assignments = deepcopy(
-        inefficient_assignments
-    )
-
-    request = build_request(
-        task="optimize_allocation",
-        payload={
-            "assignments": mock_group04_assignments,
-            "preferences": preferences,
-            "seed": 42
-        }
-    )
-
-    response = run(request)
-
-    errors = validate_response(
+    assert len(assignments) == 2
+    assert assignments == original
+    assert request["payload"]["assignments"] == original
+    assert request["payload"]["preferences"]["preferred_slots"] == {
+        "AI501": ["MON_09", "MON_11"]
+    }
+    assert validate_response(
         response,
         expected_request_id=request["request_id"],
-        expected_module="group03_optimizer"
-    )
-
-    assert errors == []
+        expected_module="group03_optimizer",
+    ) == []
     assert response["status"] == "success"
-    assert response["error"] is None
-
     result = response["result"]
-
     assert result["final_cost"] <= result["initial_cost"]
+    assert [s["slot_id"] for s in result["assignments"]] == [
+        s["slot_id"] for s in original
+    ]
 
-    assert not validate_assignments(
-        result["assignments"],
-        environment,
-        inefficient_assignments
-    )
 
-    assert mock_group04_assignments == inefficient_assignments
+def test_group04_shared_week(environment):
+    assignments = generate_feasible_timetable(environment)
+    assert len(assignments) == len(environment["requests"])
+    assert not validate_assignments(assignments, environment)
+    with pytest.raises(ValueError, match="Missing session"):
+        check_timetable(assignments[:-1], environment)
+
+
+def test_group04_no_solution(environment):
+    for room in environment["rooms"]:
+        room["status"] = "unavailable"
+    with pytest.raises(RuntimeError, match="Group 4 no_solution"):
+        generate_feasible_timetable(environment)
 
 
 # ==========================================

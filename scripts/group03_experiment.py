@@ -1,28 +1,17 @@
+"""Schedule the shared university week with Group 4 and optimize it with Group 3."""
 
-"""
-Group 3 - Experimental Evaluation
-Resource Allocation Optimizer
-
-University Intelligent Academic Planning
-and Decision Support System (UIAP-DSS).
-
-This script generates a temporary feasible timetable
-for experimental evaluation of Hill Climbing
-and Simulated Annealing.
-
-Note:
-This is not the actual Group 4 scheduler.
-"""
-
-import random
-
+import argparse
+import json
 from collections import Counter
-from copy import deepcopy
 
+from modules.group01_controller import run as dispatch
+from modules.group04_scheduler import validate_timetable
+from shared.contracts import build_request
 from shared.loader import load_environment
 from shared.validation import validate_environment
 
 from modules.group03_optimizer import (
+    run as optimize,
     validate_assignments,
     calculate_capacity_cost,
     calculate_preference_cost,
@@ -34,105 +23,38 @@ from modules.group03_optimizer import (
 DEFAULT_SEED = 42
 
 
-# ==========================================
-# 1. Generate Feasible Experimental Timetable
-# ==========================================
-
-def generate_feasible_timetable(
-    environment,
-    seed=DEFAULT_SEED
-):
-    rng = random.Random(seed)
-
-    assignments = []
-
-    courses = {
-        course["course_id"]: course
-        for course in environment["courses"]
+def scheduling_payload(environment):
+    """Map shared timeslots and resources to Group 4's scheduling contract."""
+    return {
+        "courses": environment["courses"],
+        "rooms": environment["rooms"],
+        "lecturers": environment["lecturers"],
+        "slots": environment["timeslots"],
+        "fixed_assignments": [],
+        "algorithm": "mrv_forward_checking",
     }
 
-    available_rooms = [
-        room
-        for room in environment["rooms"]
-        if room["status"] == "available"
-    ]
 
-    requests = deepcopy(environment["requests"])
+def check_timetable(assignments, environment, original=None):
+    errors = validate_timetable(scheduling_payload(environment), assignments)
+    if not errors:
+        errors.extend(validate_session_coverage(assignments, environment))
+        errors.extend(validate_assignments(assignments, environment, original))
+    if errors:
+        raise ValueError("Invalid timetable: " + "; ".join(errors))
 
-    # Prioritize courses with more equipment
-    # requirements and larger enrollment.
-    requests.sort(
-        key=lambda request: (
-            len(
-                courses[
-                    request["payload"]["course_id"]
-                ]["required_equipment"]
-            ),
-            courses[
-                request["payload"]["course_id"]
-            ]["enrollment"]
-        ),
-        reverse=True
-    )
 
-    for request in requests:
-
-        payload = request["payload"]
-
-        course_id = payload["course_id"]
-        session_number = payload["session_number"]
-        preferred_slot = payload.get("preferred_slot")
-
-        candidates = []
-
-        for slot in environment["timeslots"]:
-
-            for room in available_rooms:
-
-                candidate = {
-                    "course_id": course_id,
-                    "session_number": session_number,
-                    "room_id": room["room_id"],
-                    "slot_id": slot["slot_id"]
-                }
-
-                trial = assignments + [candidate]
-
-                errors = validate_assignments(
-                    trial,
-                    environment
-                )
-
-                if not errors:
-                    candidates.append(candidate)
-
-        if not candidates:
-
-            raise RuntimeError(
-                f"No feasible allocation found for "
-                f"{course_id}, session {session_number}."
-            )
-
-        # Prefer the requested timeslot where feasible.
-        preferred_candidates = [
-            candidate
-            for candidate in candidates
-            if candidate["slot_id"] == preferred_slot
-        ]
-
-        if preferred_candidates:
-            selected = rng.choice(preferred_candidates)
-        else:
-            selected = rng.choice(candidates)
-
-        assignments.append(selected)
-
+def generate_feasible_timetable(environment, seed=DEFAULT_SEED):
+    """Group 4 is deterministic. Accept seed for older experiment callers."""
+    request = build_request("schedule_class", scheduling_payload(environment))
+    response = dispatch(request)
+    if response["status"] != "success":
+        reason = response["error"] or response["explanation"]
+        raise RuntimeError(f"Group 4 {response['status']}: {reason}")
+    assignments = response["result"]["assignments"]
+    check_timetable(assignments, environment)
     return assignments
 
-
-# ==========================================
-# 2. Validate Complete Session Coverage
-# ==========================================
 
 def validate_session_coverage(
     assignments,
@@ -188,7 +110,7 @@ def validate_session_coverage(
 # 3. Build Experimental Preferences
 # ==========================================
 
-def build_experimental_preferences(environment):
+def build_experimental_preferences(environment, *, include_buildings=True):
 
     preferred_slots = {}
 
@@ -208,6 +130,9 @@ def build_experimental_preferences(environment):
                 preferred_slots[course_id].append(
                     preferred_slot
                 )
+
+    if not include_buildings:
+        return {"preferred_slots": preferred_slots}
 
     # Building preferences are synthetic
     # and are used for experimental evaluation.
@@ -292,150 +217,49 @@ def calculate_baseline_costs(
     }
 
 
-# ==========================================
-# 5. Main Experimental Entry Point
-# ==========================================
+def optimize_timetable(environment, assignments, seed=DEFAULT_SEED):
+    """Run Group 3 and recheck the result against the original Group 4 problem."""
+    request = build_request("optimize_allocation", {
+        "assignments": assignments,
+        "preferences": build_experimental_preferences(environment, include_buildings=False),
+        "seed": seed,
+    })
+    response = optimize(request)
+    if response["status"] != "success":
+        reason = response["error"] or response["explanation"]
+        raise RuntimeError(f"Group 3 {response['status']}: {reason}")
+    check_timetable(response["result"]["assignments"], environment, assignments)
+    return request, response
+
 
 def main():
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true",
+                        help="Print the optimizer request and response as JSON.")
+    args = parser.parse_args()
     environment = load_environment()
+    errors = validate_environment(environment)
+    if errors:
+        raise ValueError(errors)
 
-    environment_errors = validate_environment(
-        environment
-    )
+    assignments = generate_feasible_timetable(environment)
+    request, response = optimize_timetable(environment, assignments)
+    if args.json:
+        print(json.dumps({"request": request, "response": response}, indent=2))
+        return
 
-    if environment_errors:
-        raise ValueError(environment_errors)
+    result = response["result"]
+    print("GROUP 4 SCHEDULE AND GROUP 3 ROOM ALLOCATION")
+    print(f"{'Course':<12}{'Session':<10}{'Timeslot':<12}{'Initial':<12}Optimized")
+    for before, after in zip(assignments, result["assignments"]):
+        print(f"{before['course_id']:<12}{before['session_number']:<10}"
+              f"{before['slot_id']:<12}{before['room_id']:<12}{after['room_id']}")
+    print(f"Both timetables passed validation for all {len(assignments)} sessions.")
+    calculate_baseline_costs(assignments, environment, request["payload"]["preferences"])
+    print(f"Best algorithm: {result['best_algorithm']} (seed {result['seed']})")
+    print(f"Final objective cost: {result['final_cost']:.6f}")
+    print(f"Cost reduction: {result['improvement_percentage']:.2f}%")
 
-    print("=" * 65)
-    print("GROUP 3 - EXPERIMENTAL TIMETABLE")
-    print("=" * 65)
-
-    assignments = generate_feasible_timetable(
-        environment,
-        seed=DEFAULT_SEED
-    )
-
-    # Display dataset summary.
-
-    print("\nDATASET SUMMARY")
-    print("-" * 65)
-
-    print("Courses:", len(environment["courses"]))
-    print("Rooms:", len(environment["rooms"]))
-    print("Lecturers:", len(environment["lecturers"]))
-    print("Timeslots:", len(environment["timeslots"]))
-    print("Required sessions:", len(environment["requests"]))
-    print("Generated assignments:", len(assignments))
-    print("Random seed:", DEFAULT_SEED)
-
-    # Display generated timetable.
-
-    print("\nGENERATED TIMETABLE")
-    print("-" * 65)
-
-    print(
-        f"{'Course':<12}"
-        f"{'Session':<12}"
-        f"{'Room':<12}"
-        f"{'Timeslot':<12}"
-    )
-
-    print("-" * 65)
-
-    for assignment in assignments:
-
-        print(
-            f"{assignment['course_id']:<12}"
-            f"{assignment['session_number']:<12}"
-            f"{assignment['room_id']:<12}"
-            f"{assignment['slot_id']:<12}"
-        )
-
-    # Validate hard constraints.
-
-    hard_errors = validate_assignments(
-        assignments,
-        environment
-    )
-
-    # Validate all required weekly sessions.
-
-    coverage_errors = validate_session_coverage(
-        assignments,
-        environment
-    )
-
-    # Verify reproducibility.
-
-    repeated_assignments = generate_feasible_timetable(
-        environment,
-        seed=DEFAULT_SEED
-    )
-
-    reproducible = assignments == repeated_assignments
-
-    # Display validation results.
-
-    print("\nVALIDATION RESULTS")
-    print("-" * 65)
-
-    print("Hard constraint violations:", len(hard_errors))
-    print("Session coverage errors:", len(coverage_errors))
-
-    print(
-        "Hard constraint validation:",
-        "PASS" if not hard_errors else "FAIL"
-    )
-
-    print(
-        "Session coverage validation:",
-        "PASS" if not coverage_errors else "FAIL"
-    )
-
-    print(
-        "Fixed seed reproducibility:",
-        "PASS" if reproducible else "FAIL"
-    )
-
-    if hard_errors or coverage_errors:
-
-        for error in hard_errors + coverage_errors:
-            print(error)
-
-        raise RuntimeError("Timetable validation failed.")
-
-    if not reproducible:
-        raise RuntimeError("Reproducibility test failed.")
-
-    print("\n" + "=" * 65)
-    print("EXPERIMENTAL TIMETABLE GENERATION: PASS")
-    print("=" * 65)
-
-    # ======================================
-    # Step 37.4.4 - Build Preferences
-    # ======================================
-
-    preferences = build_experimental_preferences(
-        environment
-    )
-
-    # Calculate baseline objective costs.
-
-    baseline = calculate_baseline_costs(
-        assignments,
-        environment,
-        preferences
-    )
-
-    print("\n" + "=" * 65)
-    print("BASELINE OBJECTIVE CALCULATION: COMPLETE")
-    print("=" * 65)
-
-
-# ==========================================
-# 6. Execute Main Function
-# ==========================================
 
 if __name__ == "__main__":
     main()
