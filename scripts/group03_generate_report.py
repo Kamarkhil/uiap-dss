@@ -716,8 +716,9 @@ add_paragraph(
     "Mandatory tests covered optimization improvement, "
     "preservation of optimal solutions, invalid neighbor "
     "rejection, reproducibility, and simulated Group 4 "
-    "integration. Actual end-to-end integration with the "
-    "completed Group 4 module remains pending."
+    "integration. A separate test now uses the Group 4 scheduler. "
+    "On the shared week, both validators accepted all 20 sessions "
+    "before and after optimization."
 )
 
 document.add_page_break()
@@ -754,8 +755,8 @@ add_paragraph(
     "Climbing and Original SA were not included in the "
     "multiple-seed CSV export. Tuned SA convergence history "
     "was not exported. Runtime-based tie-breaking may vary "
-    "between executions. Actual Group 4 integration has "
-    "not yet been verified."
+    "between executions. The recorded experiments predate "
+    "the separate Group 4 integration run."
 )
 
 add_heading("7.1 Future Improvements", 2)
@@ -777,7 +778,7 @@ add_bullet(
 )
 
 add_bullet(
-    "Complete end-to-end Group 4 integration testing."
+    "Evaluate additional Group 4 scheduling datasets."
 )
 
 add_heading("8. Conclusion")
