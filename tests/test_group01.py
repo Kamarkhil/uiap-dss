@@ -1,5 +1,12 @@
+from types import SimpleNamespace
+
 from modules import group01_controller
-from shared.contracts import build_request, error_response, no_solution_response
+from shared.contracts import (
+    build_request,
+    error_response,
+    no_solution_response,
+    success_response,
+)
 from shared.contract_validation import validate_response
 
 
@@ -39,12 +46,164 @@ def test_scheduling_request_runs_multi_module_workflow():
     response = group01_controller.run(request)
 
     assert response["status"] == "success"
-    assert response["result"]["mock"] is True
+    assert response["result"]["task_executed"] is True
+    assert [entry["module"] for entry in response["result"]["execution_trace"]] == [
+        "group04_scheduler",
+        "group03_optimizer",
+    ]
+    assert "decision" not in response["result"]
+
+
+def test_full_scheduler_request_is_forwarded_to_group04(monkeypatch):
+    payload = {
+        "courses": [
+            {
+                "course_id": "SYN101",
+                "lecturer_id": "LECT1",
+                "enrollment": 12,
+                "required_equipment": ["projector"],
+            }
+        ],
+        "rooms": [
+            {"room_id": "ROOM1", "capacity": 20, "equipment": ["projector"]}
+        ],
+        "slots": ["MON_09"],
+        "fixed_assignments": [],
+    }
+    request = build_request("schedule_class", payload, request_id="TEST_DIRECT_SCHEDULE")
+    dispatched = {}
+
+    def scheduler(module_name, task, module_request):
+        dispatched.update(module=module_name, task=task, request=module_request)
+        return success_response(
+            request_id=module_request["request_id"],
+            module=module_name,
+            result={"assignments": [
+                {"course_id": "SYN101", "session_number": 1, "room_id": "ROOM1", "slot_id": "MON_09"}
+            ]},
+            explanation="A feasible timetable was produced.",
+        )
+
+    monkeypatch.setattr(group01_controller, "_execute_module", scheduler)
+
+    response = group01_controller.run(request)
+
+    assert dispatched["module"] == "group04_scheduler"
+    assert dispatched["task"] == "schedule_class"
+    assert dispatched["request"]["payload"] == payload
+    assert response["module"] == "group04_scheduler"
+    assert response["result"]["assignments"][0]["room_id"] == "ROOM1"
+    assert response["metrics"]["execution_trace"][0]["module"] == "group04_scheduler"
+
+
+def test_optional_rank_payload_is_forwarded_without_rebuilding_options(monkeypatch):
+    ranking_payload = {
+        "weights": {"suitability": 1.0},
+        "hard_constraints": {},
+        "options": [
+            {
+                "option_id": "PLAN_A",
+                "attributes": {"suitability": 0.9},
+                "facts": {},
+                "rule_evaluations": {},
+            }
+        ],
+    }
+    request = build_request(
+        "schedule_class",
+        {"course_id": "AI501", "ranking": ranking_payload},
+        request_id="TEST_RANKING_HANDOFF",
+    )
+    dispatched = []
+
+    def dispatch(module_name, task, module_request):
+        dispatched.append((module_name, task, module_request["payload"]))
+        if module_name == "group04_scheduler":
+            result = {"assignments": [
+                {"course_id": "AI501", "session_number": 1, "room_id": "R101", "slot_id": "MON_09"}
+            ]}
+        elif module_name == "group03_optimizer":
+            result = {"assignments": [
+                {"course_id": "AI501", "session_number": 1, "room_id": "R101", "slot_id": "MON_09"}
+            ]}
+        else:
+            result = {"recommendation": "PLAN_A", "ranked_options": []}
+        return success_response(
+            request_id=module_request["request_id"],
+            module=module_name,
+            result=result,
+            explanation="Stage complete.",
+        )
+
+    monkeypatch.setattr(group01_controller, "_execute_module", dispatch)
+
+    response = group01_controller.run(request)
+
+    assert dispatched[-1] == ("group10_utility", "rank_options", ranking_payload)
+    assert response["result"]["decision"]["recommendation"] == "PLAN_A"
     assert [entry["module"] for entry in response["result"]["execution_trace"]] == [
         "group04_scheduler",
         "group03_optimizer",
         "group10_utility",
     ]
+
+
+def test_legacy_full_scheduler_request_gets_explicit_configured_context():
+    request = {
+        "request_id": "TEST_MISSING_CONTEXT",
+        "task": "schedule_class",
+        "payload": {
+            "courses": [],
+            "rooms": [],
+            "slots": [],
+            "fixed_assignments": [],
+        },
+    }
+
+    response = group01_controller.run(request)
+
+    assert response["status"] == "success"
+    assert response["module"] == "group04_scheduler"
+    assert response["metrics"]["execution_trace"][0]["task"] == "request_normalization"
+    assert "config.json" in response["metrics"]["execution_trace"][0]["explanation"]
+
+
+def test_group09_falls_back_to_nested_package_module(monkeypatch):
+    attempted_paths = []
+
+    def temporal_run(request):
+        return success_response(
+            request_id=request["request_id"],
+            module="group09_temporal",
+            result={"room_id": "R101"},
+            explanation="Forecast complete.",
+        )
+
+    def import_module(path):
+        attempted_paths.append(path)
+        if path == "modules.group09_temporal":
+            return SimpleNamespace()
+        if path == "group09.modules.group09_temporal":
+            return SimpleNamespace(run=temporal_run)
+        raise AssertionError(f"Unexpected import path: {path}")
+
+    monkeypatch.setattr(group01_controller.importlib, "import_module", import_module)
+    request = build_request(
+        "predict_status",
+        {"room_id": "R101", "observations": [], "transition_model": []},
+        request_id="TEST_G9_PATH",
+    )
+
+    response = group01_controller._execute_module(
+        "group09_temporal", "predict_status", request
+    )
+
+    assert attempted_paths == [
+        "modules.group09_temporal",
+        "group09.modules.group09_temporal",
+    ]
+    assert response["status"] == "success"
+    assert response["module"] == "group09_temporal"
 
 
 def test_unsupported_task_is_rejected():

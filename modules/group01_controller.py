@@ -19,6 +19,12 @@ from shared.state import AgentState
 
 MODULE_NAME = "group01_controller"
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "config.json"
+MODULE_IMPORT_PATHS = {
+    "group09_temporal": (
+        "modules.group09_temporal",
+        "group09.modules.group09_temporal",
+    ),
+}
 
 # Task payload requirements follow the shared communication contract.
 TASK_REGISTRY = {
@@ -88,6 +94,47 @@ def _request_id(input_data: Any) -> str | None:
     return candidate if isinstance(candidate, str) and candidate.strip() else None
 
 
+def _normalize_legacy_schedule_context(input_data: Any) -> tuple[Any, list[dict]]:
+    """Supply configured simulation context only for complete legacy G4 requests."""
+    required_payload_fields = {"courses", "rooms", "slots", "fixed_assignments"}
+    if (
+        not isinstance(input_data, dict)
+        or input_data.get("task") != "schedule_class"
+        or "context" in input_data
+        or not isinstance(input_data.get("payload"), dict)
+        or not required_payload_fields.issubset(input_data["payload"])
+    ):
+        return input_data, []
+
+    try:
+        with CONFIG_PATH.open(encoding="utf-8") as config_file:
+            config = json.load(config_file)
+    except (OSError, json.JSONDecodeError):
+        return input_data, []
+
+    version = config.get("dataset_version")
+    simulation = config.get("simulation")
+    if not isinstance(version, str) or not version.strip() or type(simulation) is not bool:
+        return input_data, []
+
+    normalized = dict(input_data)
+    normalized["context"] = {
+        "dataset_version": version,
+        "simulation": simulation,
+    }
+    trace = [{
+        "task": "request_normalization",
+        "module": MODULE_NAME,
+        "status": "success",
+        "explanation": (
+            "Added the omitted shared context from config.json for a complete "
+            "Group 4 scheduling request."
+        ),
+        "mock": False,
+    }]
+    return normalized, trace
+
+
 def _validate_task_payload(task: str, payload: dict) -> list[str]:
     if task == "schedule_class":
         if "course_id" in payload:
@@ -111,23 +158,24 @@ def _validate_task_payload(task: str, payload: dict) -> list[str]:
 
 def _precondition_errors(task: str, payload: dict) -> list[str]:
     if task == "schedule_class":
-        environment = load_environment()
         if "course_id" in payload:
+            environment = load_environment()
             if get_course(payload["course_id"], environment) is None:
                 return [f"Unknown course ID: {payload['course_id']}"]
         elif "courses" in payload:
-            known_course_ids = {course["course_id"] for course in environment["courses"]}
             requested_courses = payload["courses"]
             if not isinstance(requested_courses, list):
                 return ["courses must be a list."]
-            unknown_ids = []
+            seen_course_ids = set()
             for course in requested_courses:
                 if not isinstance(course, dict):
-                    unknown_ids.append("<invalid course>")
-                elif course.get("course_id") not in known_course_ids:
-                    unknown_ids.append(course.get("course_id"))
-            if unknown_ids:
-                return [f"Unknown or invalid course ID(s): {unknown_ids}"]
+                    return ["Each course must be an object."]
+                course_id = course.get("course_id")
+                if not isinstance(course_id, str) or not course_id.strip():
+                    return ["Each course must have a non-empty course_id."]
+                if course_id in seen_course_ids:
+                    return [f"Duplicate course ID in request: {course_id}"]
+                seen_course_ids.add(course_id)
 
     if task == "find_route":
         environment = load_environment()
@@ -168,17 +216,33 @@ def _mock_response(module_name: str, task: str, request_id: str, payload: dict) 
 def _execute_module(module_name: str, task: str, request: dict) -> dict:
     """Load a group's run() lazily, using a labelled mock only when configured."""
     request_id = request["request_id"]
-    try:
-        module = importlib.import_module(f"modules.{module_name}")
-    except ModuleNotFoundError as error:
-        if error.name == f"modules.{module_name}" and _mock_modules_enabled():
-            return _mock_response(module_name, task, request_id, request["payload"])
-        return error_response(request_id, module_name, f"Module import failed: {error}")
+    import_paths = MODULE_IMPORT_PATHS.get(module_name, (f"modules.{module_name}",))
+    run_module = None
+    import_errors = []
+    for import_path in import_paths:
+        try:
+            module = importlib.import_module(import_path)
+        except ModuleNotFoundError as error:
+            if error.name == import_path or import_path.startswith(f"{error.name}."):
+                import_errors.append(str(error))
+                continue
+            return error_response(request_id, module_name, f"Module import failed: {error}")
+        except Exception as error:
+            return error_response(request_id, module_name, f"Module import failed: {error}")
+        candidate = getattr(module, "run", None)
+        if callable(candidate):
+            run_module = candidate
+            break
 
-    run_module = getattr(module, "run", None)
-    if not callable(run_module):
+    if run_module is None:
         if _mock_modules_enabled():
             return _mock_response(module_name, task, request_id, request["payload"])
+        if import_errors:
+            return error_response(
+                request_id,
+                module_name,
+                f"Module {module_name} is unavailable: {'; '.join(import_errors)}",
+            )
         return error_response(request_id, module_name, f"Module {module_name} does not expose run().")
 
     try:
@@ -267,6 +331,33 @@ def _prepare_schedule_payload(payload: dict) -> dict:
     }
 
 
+def _run_direct_schedule(input_data: dict, started: float, state: AgentState,
+                         normalizations: list[dict] | None = None) -> dict:
+    """Forward caller-supplied scheduler data without reshaping Group 4's contract."""
+    request_id = input_data["request_id"]
+    response = _execute_module(
+        "group04_scheduler",
+        "schedule_class",
+        _stage_request(input_data, "schedule_class", input_data["payload"]),
+    )
+    trace = list(normalizations or [])
+    trace.append(_trace_entry("schedule_class", response))
+    state.execution_status = response["status"]
+    state.execution_trace.extend(trace)
+    metrics = dict(response["metrics"])
+    metrics["execution_trace"] = trace
+    metrics["controller_runtime_ms"] = round((perf_counter() - started) * 1000, 4)
+    return build_response(
+        request_id=response["request_id"],
+        module=response["module"],
+        status=response["status"],
+        result=response["result"],
+        explanation=response["explanation"],
+        metrics=metrics,
+        error=response["error"],
+    )
+
+
 def _run_schedule_workflow(input_data: dict, started: float, state: AgentState) -> dict:
     request_id = input_data["request_id"]
     payload = input_data["payload"]
@@ -297,48 +388,48 @@ def _run_schedule_workflow(input_data: dict, started: float, state: AgentState) 
     if optimizer_response["status"] != "success":
         return _controller_response(request_id, optimizer_response, trace, started, "schedule_class")
 
-    optimized_assignments = optimizer_response["result"].get("assignments", assignments)
-    options = []
-    for index, assignment in enumerate(optimized_assignments):
-        if isinstance(assignment, dict):
-            options.append({
-                "id": assignment.get(
-                    "assignment_id",
-                    f"{assignment.get('course_id', 'course')}:{assignment.get('room_id', index)}:"
-                    f"{assignment.get('slot_id', index)}",
-                ),
-                "assignment": assignment,
-                "attributes": assignment.get("attributes", {}),
-                "feasible": assignment.get("feasible", True),
-            })
-    ranking_payload = {
-        "options": options,
-        "weights": payload.get("weights", {}),
-        "hard_constraints": payload.get("hard_constraints", {}),
-    }
-    ranking_request = _stage_request(input_data, "rank_options", ranking_payload)
-    ranking_response = _execute_module("group10_utility", "rank_options", ranking_request)
-    trace.append(_trace_entry("rank_options", ranking_response))
-    state.execution_status = ranking_response["status"]
-    state.execution_trace[:] = trace
-    if ranking_response["status"] != "success":
-        return _controller_response(request_id, ranking_response, trace, started, "schedule_class")
+    ranking_response = None
+    ranking_payload = payload.get("ranking")
+    if ranking_payload is None and any(
+        field in payload
+        for field in ("options", "weights", "hard_constraints", "attribute_ranges")
+    ):
+        ranking_fields = ("options", "weights", "hard_constraints", "attribute_ranges")
+        ranking_payload = {field: payload[field] for field in ranking_fields if field in payload}
+    if ranking_payload is not None:
+        if not isinstance(ranking_payload, dict):
+            error = error_response(
+                request_id, MODULE_NAME, "The ranking payload must be an object."
+            )
+            return _controller_response(request_id, error, trace, started, "schedule_class")
+        ranking_request = _stage_request(input_data, "rank_options", ranking_payload)
+        ranking_response = _execute_module("group10_utility", "rank_options", ranking_request)
+        trace.append(_trace_entry("rank_options", ranking_response))
+        state.execution_status = ranking_response["status"]
+        state.execution_trace[:] = trace
+        if ranking_response["status"] != "success":
+            return _controller_response(request_id, ranking_response, trace, started, "schedule_class")
 
     mocked = any(item["mock"] for item in trace)
     result = {
         "selected_module": "group04_scheduler",
         "schedule": scheduler_response["result"],
         "optimization": optimizer_response["result"],
-        "decision": ranking_response["result"],
         "received_task": "schedule_class",
         "contract_valid": True,
         "task_executed": True,
         "execution_trace": trace,
         "mock": mocked,
     }
+    if ranking_response is not None:
+        result["decision"] = ranking_response["result"]
     state.execution_status = "success"
     state.execution_trace[:] = trace
-    explanation = "Scheduling workflow dispatched to G4, G3, and G10."
+    explanation = "Scheduling workflow dispatched to G4 and G3."
+    if ranking_response is not None:
+        explanation = "Scheduling workflow dispatched to G4, G3, and G10."
+    else:
+        explanation += " G10 ranking was not requested because no candidate-ranking payload was supplied."
     if mocked:
         explanation += " One or more outputs are explicit development mocks, not algorithm results."
     return success_response(
@@ -355,6 +446,7 @@ def run(input_data: dict) -> dict:
     """Validate a request, select a goal-directed action, and coordinate its module."""
     started = perf_counter()
     request_id = _request_id(input_data)
+    input_data, normalizations = _normalize_legacy_schedule_context(input_data)
     errors = validate_request(input_data)
     if errors:
         return invalid_input_response(request_id, MODULE_NAME, "; ".join(errors))
@@ -380,6 +472,8 @@ def run(input_data: dict) -> dict:
             return invalid_input_response(request_id, MODULE_NAME, f"Unsupported task: {task}")
 
         if task == "schedule_class":
+            if "course_id" not in payload:
+                return _run_direct_schedule(input_data, started, state, normalizations)
             return _run_schedule_workflow(input_data, started, state)
 
         module_request = _stage_request(input_data, task, payload)
